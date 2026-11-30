@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelox RGB — Issue assets on Bitcoin, no server required</title>
+<meta name="description" content="The complete RGB engine as 19.7 MB of WebAssembly, running entirely in your browser. Issue RGB20 assets on Bitcoin with client-side validation. No node, no backend, no wallet extension.">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="assets/rgb.css?v=20261130c">
+<meta property="og:title" content="Pixelox RGB — Issue assets on Bitcoin, no server required">
+<meta property="og:description" content="Client-side validation, in a browser tab. 19.7 MB of WebAssembly. Zero backend.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pixelox.top/">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <span class="brand-mark"></span>
+      Pixelox
+      <span class="brand-tag">RGB</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#design">Design</a>
+      <a href="#reality">Reality check</a>
+      <a href="/report.html">Field report</a>
+      <a class="nav-cta" href="/rgb/">Launch issuer →</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Client-side validation · Bitcoin L1</span>
+
+    <h1>Issue assets on Bitcoin.<br><em>No server required.</em></h1>
+
+    <p class="hero-sub">
+      RGB defines and transfers assets on Bitcoin with client-side validation — the asset state
+      lives with you, only a commitment goes on-chain. This is the entire engine, 19.7 MB of
+      WebAssembly, running in a browser tab. No node to sync, no backend to trust, no wallet
+      extension to install. Your keys never leave the device.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/rgb/">Launch the issuer <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+
+    <div class="spec">
+      <div class="spec-item">
+        <div class="spec-k">Issuances verified</div>
+        <div class="spec-v ok">4 / 4</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Engine size</div>
+        <div class="spec-v">19.7 <small>MB wasm</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Servers required</div>
+        <div class="spec-v">0</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">License</div>
+        <div class="spec-v">MIT</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<hr class="divider">
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">The flow</span>
+      <h2>Three steps to a live asset</h2>
+      <p>
+        Everything below happens inside the tab. The only network calls are read-only chain
+        queries to an Esplora endpoint you choose. The middle step is the one that stops
+        almost everyone — it is undocumented and the error message tells you nothing.
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-n">01 — CONNECT</span>
+        <h3>Open a wallet</h3>
+        <p>
+          Generate or import a 12-word mnemonic and the WASM engine derives a taproot address.
+          Wallet state is written to IndexedDB, so it survives a reload on the same browser.
+          Nothing is transmitted.
+        </p>
+        <div class="chip">tb1p… / bcrt1p…</div>
+      </div>
+
+      <div class="step">
+        <span class="step-n">02 — PREPARE</span>
+        <h3>Mint a colorable allocation</h3>
+        <p>
+          RGB issuance cannot spend a plain vanilla UTXO — it needs a colorable one, and the
+          SDK will not create it for you. Run <code>createUtxos</code> first and wait for a
+          confirmation before attempting the issuance.
+        </p>
+        <div class="chip">createUtxos({ upTo: true, num: 1, size: 2000 })</div>
+      </div>
+
+      <div class="step">
+        <span class="step-n">03 — ISSUE</span>
+        <h3>Define the asset</h3>
+        <p>
+          Ticker, name, supply, precision. The contract is created locally, its commitment is
+          broadcast to Bitcoin, and the issuance returns a contract ID you can hand to anyone
+          who shares the same genesis.
+        </p>
+        <div class="chip">rgb:zSXmO0Lt-jmAIbqZ-…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="design">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">Why it is built this way</span>
+      <h2>What client-side validation actually buys you</h2>
+      <p>
+        RGB moves asset logic off-chain and keeps only a cryptographic commitment on Bitcoin.
+        That inversion is why a static page can run a full asset issuer.
+      </p>
+    </div>
+
+    <div class="feats">
+      <div class="feat">
+        <div class="feat-i">🔑</div>
+        <h3>The keys are yours, structurally</h3>
+        <p>
+          There is no server to hand a seed to. The engine, the signing, and the asset state all
+          execute in the same JavaScript context that holds your mnemonic. This is not a policy
+          promise — the deployment has no backend that could receive it.
+        </p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-i">📜</div>
+        <h3>Single-use seals on real UTXOs</h3>
+        <p>
+          Each state transition consumes a seal — a specific satoshi that can be spent exactly
+          once. Double-spending an asset is as hard as double-spending the Bitcoin underneath it,
+          because they are the same problem.
+        </p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-i">🪶</div>
+        <h3>Nothing to sync</h3>
+        <p>
+          A full node downloads hundreds of gigabytes before it is useful. An Esplora endpoint
+          answers the handful of read-only queries RGB needs. The heavy lifting is local CPU,
+          not remote trust.
+        </p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-i">📦</div>
+        <h3>Deployable as files</h3>
+        <p>
+          The build output is an <code>index.html</code>, one 209 KB JavaScript bundle, and the
+          wasm blob. Copy the folder behind any static host and the product is live. It is
+          currently served from nginx on this domain, using nothing but <code>try_files</code>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reality">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">Reality check</span>
+      <h2>Five things this stack does not tell you</h2>
+      <p>
+        Every row below was hit and diagnosed during development, not read from a changelog.
+        All of them are handled in the issuer above, but they will bite anyone starting fresh.
+        The <a href="/report.html">field report</a> has the full traces, the DNS evidence and the
+        indexer stress numbers behind each one.
+      </p>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th style="width:26%">Symptom</th>
+          <th style="width:37%">Actual cause</th>
+          <th>What we do about it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Insufficient allocations</code><br><span class="dim" style="font-size:12px">— the entire error message, no hint</span></td>
+          <td><code>issueAssetNia</code> ignores plain vanilla UTXOs. With no colorable allocation in the wallet, it has nothing to seal against and fails.</td>
+          <td class="fix">Run <code>createUtxos</code>, mine a block, then issue. The issuer does this automatically as a two-pass flow.</td>
+        </tr>
+        <tr>
+          <td>Wallet open hangs with no error</td>
+          <td><code>vssUrl</code> defaults to the Utexo VSS host, which no longer resolves.</td>
+          <td class="fix">Pass <code>vssUrl: null</code> explicitly. There is no fallback.</td>
+        </tr>
+        <tr>
+          <td>NXDOMAIN on the first chain query</td>
+          <td>The SDK's default indexer points at <code>esplora-mainnet.utexo.com</code>. The mainnet, testnet3, testnet4, signet, lsp and api hosts are all gone.</td>
+          <td class="fix">Always supply your own Esplora URL.</td>
+        </tr>
+        <tr>
+          <td>"CORS error" from a public Esplora</td>
+          <td>Not a CORS problem. The endpoint rate-limits, and the 429 response is sent without an <code>Access-Control-Allow-Origin</code> header — so the browser reports it as a CORS failure.</td>
+          <td class="fix">Under a 24-way burst, blockstream held 24/24; mempool.space dropped 3. Prefer blockstream or your own indexer.</td>
+        </tr>
+        <tr>
+          <td>No testnet coins to pay the fee</td>
+          <td>Every public signet faucet is offline, rate-gated, or serving a Turnstile challenge that cannot complete.</td>
+          <td class="fix">Use the regtest script that ships with this project. It runs a local chain and needs no faucet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">Architecture</span>
+      <h2>Three layers, one of them remote</h2>
+    </div>
+
+    <div class="arch">
+      <div class="arch-row">
+        <div class="arch-lbl">Your tab</div>
+        <div class="arch-body">
+          <strong>RGB engine (WebAssembly)</strong> · key derivation, contract construction, seal
+          tracking · state persisted to <code>IndexedDB</code>
+        </div>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-row">
+        <div class="arch-lbl">Transport</div>
+        <div class="arch-body">
+          <strong>Esplora HTTP</strong> · read-only — UTXOs, transaction status, broadcast.
+          <code>GET /address/:a/utxo</code>, <code>POST /tx</code>. Any Esplora instance works.
+        </div>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-row">
+        <div class="arch-lbl">Bitcoin</div>
+        <div class="arch-body">
+          <strong>UTXO commitments</strong> · the only artifact that lands on L1. Asset state stays
+          with the holders and is verified client-side.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">The minimum viable call sequence</span>
+      <h2>Twelve lines, start to finish</h2>
+      <p>This is the real sequence, with the parts the documentation omits made explicit.</p>
+    </div>
+
+<pre class="code"><span class="c">// The three dead defaults: all must be overridden.</span>
+<span class="k">const</span> wallet = <span class="k">await</span> <span class="f">RgbLibWeb.create</span>({
+  network:   <span class="s">'signet'</span>,
+  mnemonic,
+  dataDir:   <span class="s">'my-wallet'</span>,
+  indexer:   { type: <span class="s">'esplora'</span>, url: <span class="s">'https://blockstream.info/signet/api'</span> },
+  vssUrl:    <span class="n">null</span>,          <span class="c">// default host no longer resolves</span>
+});
+
+<span class="c">// Issuance needs a COLORABLE allocation. Vanilla UTXOs are invisible to it.</span>
+<span class="k">await</span> wallet.<span class="f">createUtxos</span>({ upTo: <span class="n">true</span>, num: <span class="n">1</span>, size: <span class="n">2000</span>, feeRate: <span class="n">1</span> });
+<span class="c">// → real on-chain transaction. Wait for one confirmation before continuing.</span>
+
+<span class="k">const</span> contractId = <span class="k">await</span> wallet.<span class="f">issueAssetNia</span>({
+  ticker:     <span class="s">'ZSRGB'</span>,
+  name:       <span class="s">'Zero Server RGB Test'</span>,
+  amounts:    [<span class="n">1000</span>],
+  precision:  <span class="n">0</span>,
+});
+<span class="c">// → rgb:zSXmO0Lt-jmAIbqZ-Eq5ii92-ICOYHcJ-W9HQIEB-X4PSJKs</span></pre>
+  </div>
+</section>
+
+<section class="section section-alt" id="run">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">Deployment</span>
+      <h2>Three ways to run this</h2>
+      <p>No build server, no container orchestration, no account anywhere.</p>
+    </div>
+
+    <div class="agents">
+      <div class="agent">
+        <div class="agent-k">A · STATIC</div>
+        <p>
+          Copy <code>dist/</code> behind any static host. Must be served over HTTP — opening
+          <code>file://</code> will fail on module loading. Subdirectories work; asset paths are
+          relative.
+        </p>
+      </div>
+      <div class="agent">
+        <div class="agent-k">B · DEV</div>
+        <p>
+          <code>npm install &amp;&amp; npm run dev</code>. Vite is configured to skip
+          pre-bundling the rgb packages, which matters — the wasm loader breaks under dependency
+          optimisation.
+        </p>
+      </div>
+      <div class="agent">
+        <div class="agent-k">C · OFFLINE</div>
+        <p>
+          <code>node e2e-regtest.mjs</code> spins a complete local chain, issues an asset, and
+          asserts the result. No faucet, no testnet, no network egress beyond Docker images.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="band">
+      <h2>Open a tab. Issue an asset.</h2>
+      <p>
+        The engine is already loaded. There is no signup, no wallet connect prompt, and no
+        server deciding whether you are allowed to proceed.
+      </p>
+      <a class="btn btn-primary" href="/rgb/">Launch the issuer <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand"><span class="brand-mark"></span> Pixelox RGB</div>
+      <p class="foot-note" style="margin-top:12px">
+        A reference implementation of browser-native RGB issuance, built on
+        <span class="mono">@utexo/rgb-sdk-web</span> and <span class="mono">rgb-lib</span> (MIT).
+        Tested against regtest and signet. Not audited — treat it as a field report that runs.
+      </p>
+    </div>
+    <div class="foot-links">
+      <a href="/rgb/">Issuer</a>
+      <a href="/report.html">Field report</a>
+      <a href="#how">How it works</a>
+      <a href="#reality">Reality check</a>
+      <a href="/docs.html">Archive · Agent Pass</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

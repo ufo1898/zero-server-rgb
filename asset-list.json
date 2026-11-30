@@ -1,0 +1,19 @@
+{
+  "addr": "bcrt1p2n6vnj5qdp6880m2famjlzfkzt778wh8mqtnjjhwht9h67wwfn2sz2uzrv",
+  "btc": "{settled: 199997787, future: 199997787, spendable: 199997787} sats / colored {settled: 2000, future: 2000, spendable: 2000}",
+  "contractId": "—",
+  "assetsText": "",
+  "logTail": [
+    "17:45:42 Zero-Server RGB 已就绪。选择网络 → 点「创建 / 打开钱包」。",
+    "17:45:43 提示：@utexo/rgb-sdk-web 的默认索引器与 VSS 都指向已下线的 Utexo 域名，本工具已显式覆盖。",
+    "17:45:43 助记词来自 URL 参数（自动化测试用）",
+    "17:45:43 … 正在加载 WASM 引擎并打开钱包…",
+    "17:45:43 RgbLibWeb.create({ network: 'regtest', indexer: 'http://127.0.0.1:30000', vssUrl: null })",
+    "17:45:43 钱包已打开（WASM 引擎就绪，状态存于 IndexedDB）",
+    "17:45:43 收款地址：bcrt1p2n6vnj5qdp6880m2famjlzfkzt778wh8mqtnjjhwht9h67wwfn2sz2uzrv",
+    "17:45:45 BTC 余额 vanilla={settled: 199997787, future: 199997787, spendable: 199997787} colored={settled: 2000, future: 2000, spendable: 2000}（1619ms）",
+    "17:45:45 … 查询资产列表…",
+    "17:45:45 listAssets 原始返回：{nia: [], ifa: [], cfa: [], uda: [], bfa: []}",
+    "17:45:45 钱包里还没有 RGB 资产。"
+  ]
+}

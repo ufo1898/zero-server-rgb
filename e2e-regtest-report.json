@@ -1,0 +1,72 @@
+{
+  "at": "2026-11-30T10:01:08.626Z",
+  "steps": [
+    {
+      "step": "setup",
+      "network": "regtest",
+      "indexer": "http://127.0.0.1:30000"
+    },
+    {
+      "step": "address",
+      "addr": "bcrt1p2n6vnj5qdp6880m2famjlzfkzt778wh8mqtnjjhwht9h67wwfn2sz2uzrv"
+    },
+    {
+      "step": "fund",
+      "txid": "144dab1a4d68a8e0d08308fd57fed1f292ac6fec239a4fee776d9fcd77a0bd72",
+      "heightBefore": "106"
+    },
+    {
+      "step": "confirm",
+      "blockhash": "[",
+      "height": "107"
+    },
+    {
+      "step": "indexed",
+      "esploraTip": "107",
+      "expect": "107"
+    },
+    {
+      "step": "balance",
+      "btc": "{settled: 499997787, future: 499997787, spendable: 499997787} sats / colored {settled: 2000, future: 2000, spendable: 2000}"
+    },
+    {
+      "step": "createUtxos",
+      "done": false
+    },
+    {
+      "step": "issue",
+      "contractId": "rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w"
+    },
+    {
+      "step": "listAssets",
+      "rendered": "ZSRGB id=rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w supply=1000 balance=1000/1000",
+      "raw": "{nia: [{assetId: rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w, name: Zero Server RGB Demo, details: undefined, precision: 0, timestamp: 1796032883, addedAt: 1796032883, balance: {…}, media: undefined, ticker: ZSRGB, issuedSupply: 1000}], ifa: [], cfa: [], uda: [], bfa: []}"
+    },
+    {
+      "step": "assets",
+      "listed": "ZSRGB id=rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w supply=1000 balance=1000/1000"
+    }
+  ],
+  "addr": "bcrt1p2n6vnj5qdp6880m2famjlzfkzt778wh8mqtnjjhwht9h67wwfn2sz2uzrv",
+  "contractId": "rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w",
+  "pageLog": [
+    "18:01:09 Zero-Server RGB 已就绪。选择网络 → 点「创建 / 打开钱包」。",
+    "18:01:09 提示：@utexo/rgb-sdk-web 的默认索引器与 VSS 都指向已下线的 Utexo 域名，本工具已显式覆盖。",
+    "18:01:09 助记词来自 URL 参数（自动化测试用）",
+    "18:01:09 … 正在加载 WASM 引擎并打开钱包…",
+    "18:01:09 RgbLibWeb.create({ network: 'regtest', indexer: 'http://127.0.0.1:30000', vssUrl: null })",
+    "18:01:09 钱包已打开（WASM 引擎就绪，状态存于 IndexedDB）",
+    "18:01:09 收款地址：bcrt1p2n6vnj5qdp6880m2famjlzfkzt778wh8mqtnjjhwht9h67wwfn2sz2uzrv",
+    "18:01:14 BTC 余额 vanilla={settled: 399997787, future: 399997787, spendable: 399997787} colored={settled: 2000, future: 2000, spendable: 2000}（4099ms）",
+    "18:01:19 … 刷新…",
+    "18:01:20 BTC 余额 vanilla={settled: 499997787, future: 499997787, spendable: 499997787} colored={settled: 2000, future: 2000, spendable: 2000}（255ms）",
+    "18:01:22 … 正在构造 RGB20 issuance（这一步要花比特币手续费，需要已确认的 colorable UTXO）…",
+    "18:01:22 检查 RGB 可用 UTXO（colorable allocations）…",
+    "18:01:23 已有 1 个 colorable UTXO（共 5 个 UTXO）",
+    "18:01:23 issueAssetNia({ ticker: 'ZSRGB', name: 'Zero Server RGB Demo', precision: 0, amounts: [1000] })",
+    "18:01:23 发行成功：{assetId: rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w, name: Zero Server RGB Demo, details: undefined, precision: 0, timestamp: 1796032883, addedAt: 1796032883, balance: {settled: 1000, future: 1000, spendable: 1000}, media: undefined, ticker: ZSRGB, issuedSupply: 1000}",
+    "18:01:23 contract ID：rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w",
+    "18:01:24 BTC 余额 vanilla={settled: 499997787, future: 499997787, spendable: 499997787} colored={settled: 2000, future: 2000, spendable: 2000}（255ms）"
+  ],
+  "assets": "ZSRGB id=rgb:EmnpYte1-O2WdBHR-6NBMypm-qXzpHsk-BgKvMly-PSQdj8w supply=1000 balance=1000/1000"
+}

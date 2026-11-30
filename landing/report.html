@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issuing an RGB20 asset in a browser, with no node and no server — Pixelox RGB</title>
+<meta name="description" content="A field report: the three dead Utexo defaults, the real root cause of 'Insufficient allocations', a 24-way Esplora stress test, and why every signet faucet is unreachable.">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/rgb.css?v=20261130c">
+<style>
+  .post-wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+  .post-head { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .post-head .eyebrow { margin-bottom: 24px; }
+  .post-head h1 { font-size: clamp(28px, 4.2vw, 42px); letter-spacing: -.03em; line-height: 1.12; max-width: 22ch; }
+  .post-meta { margin-top: 22px; font: 500 12.5px/1.8 var(--mono); color: var(--muted); }
+  .post-meta b { color: var(--text-2); font-weight: 600; }
+
+  .post { padding: 8px 0 40px; }
+  .post h2 {
+    font-size: clamp(21px, 2.6vw, 26px); letter-spacing: -.022em;
+    margin: 52px 0 16px; scroll-margin-top: 80px;
+  }
+  .post h2::before {
+    content: ''; display: block; width: 34px; height: 2px;
+    background: var(--btc); margin-bottom: 18px; border-radius: 1px;
+  }
+  .post p { margin: 0 0 18px; font-size: 16px; line-height: 1.75; color: #c6cfdd; }
+  .post p strong { color: var(--text); font-weight: 620; }
+  .post p code, .post li code {
+    font-family: var(--mono); font-size: 13.5px; color: var(--btc);
+    background: rgba(247,147,26,.08); padding: 1.5px 5px; border-radius: 4px;
+  }
+  .post ul, .post ol { margin: 0 0 20px; padding-left: 22px; color: #c6cfdd; }
+  .post li { margin-bottom: 10px; font-size: 15.5px; line-height: 1.7; }
+  .post hr { border: 0; height: 1px; background: var(--line); margin: 44px 0; }
+  .post a { color: var(--link); }
+
+  .post pre {
+    background: #05060a; border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; overflow-x: auto; margin: 0 0 22px;
+    font: 500 13px/1.7 var(--mono); color: #c8d2e0;
+  }
+  .post pre code { background: none; padding: 0; color: inherit; font-size: 13px; }
+
+  .post table {
+    width: 100%; border-collapse: collapse; margin: 0 0 24px;
+    font-size: 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  }
+  .post thead th {
+    font: 500 10.5px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase;
+    color: var(--muted); background: rgba(255,255,255,.03); text-align: left; padding: 11px 14px;
+  }
+  .post td { padding: 11px 14px; border-top: 1px solid var(--line); color: #c6cfdd; }
+  .post td code { font-family: var(--mono); font-size: 12.5px; color: var(--text); background: none; padding: 0; }
+  .post td.bad { color: #ff8a98; font-weight: 560; }
+
+  .callout {
+    border: 1px solid rgba(247,147,26,.24); background: rgba(247,147,26,.05);
+    border-radius: 10px; padding: 18px 20px; margin: 0 0 24px;
+    font-size: 15px; line-height: 1.7; color: #d8dfe9;
+  }
+  .callout b { color: var(--btc); }
+
+  .post-foot {
+    border-top: 1px solid var(--line); padding: 32px 0 56px;
+    display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .post-foot a { font-size: 14px; color: var(--text-2); }
+  .post-foot a:hover { color: var(--btc); }
+  .post-foot .spacer { margin-left: auto; }
+
+  @media (max-width: 640px) {
+    .post table { font-size: 13px; }
+    .post thead th, .post td { padding: 9px 11px; }
+    .post pre { font-size: 12px; padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <span class="brand-mark"></span>
+      Pixelox
+      <span class="brand-tag">RGB</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#how">How it works</a>
+      <a href="/#reality">Reality check</a>
+      <a class="nav-cta" href="/rgb/">Launch issuer →</a>
+    </div>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <header class="post-head">
+    <span class="eyebrow"><span class="dot"></span>Field report</span>
+    <h1>Issuing an RGB20 asset in a browser, with no node and no server</h1>
+    <div class="post-meta">
+      <b>Published</b> 2026-11-30 &nbsp;·&nbsp; <b>Verified on</b> local regtest, bitcoind v30.0 + electrs-esplora 0.4.1
+    </div>
+  </header>
+
+  <article class="post">
+
+    <p>
+      RGB has a cold-start problem that nobody talks about: the official toolchain assumes you
+      already run a node. Want to issue an asset? Run <code>rgb-lightning-node</code>. Want a
+      browser wallet? Run <code>rgb-proxy-server</code> and point at it. Either way,
+      "serverless" ends at the first sentence.
+    </p>
+    <p>
+      I spent a day proving that assumption wrong. The result is a 340-line frontend that issues
+      real RGB20 assets in a browser — no bitcoind on the client, no Docker, no proxy, no server
+      process of any kind. Here's what broke and what it actually takes.
+    </p>
+
+    <h2>The state of the browser path</h2>
+    <p>
+      <code>@utexo/rgb-sdk-web</code> (MIT, <code>1.0.0-beta.16</code>) compiles
+      <code>rgb-lib</code> to WASM — 19.7 MB of it, 7.1 MB gzipped. It genuinely runs the full
+      RGB state machine client-side, with wallet state in IndexedDB. So far so good.
+    </p>
+    <p>The problem is its defaults:</p>
+    <table>
+      <thead>
+        <tr><th>Option</th><th>Default</th><th>Actually resolves?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>indexer</code></td><td><code>esplora-api.utexo.com</code></td><td class="bad">NXDOMAIN</td></tr>
+        <tr><td><code>vssUrl</code></td><td><code>vss-server.utexo.com</code></td><td class="bad">NXDOMAIN</td></tr>
+        <tr><td><code>proxyEndpoint</code></td><td>Utexo SDK proxy</td><td class="bad">NXDOMAIN</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Checked every Utexo runtime subdomain through Cloudflare DoH: <code>esplora-mainnet</code>,
+      <code>esplora-api</code>, <code>esplora-testnet3</code>, <code>esplora-testnet4</code>,
+      <code>lsp-signet</code>, <code>vss-server</code>, <code>api</code> — all Status 3. Only
+      <code>utexo.com</code>, <code>www</code>, and <code>docs</code> still resolve.
+    </p>
+    <p>
+      So <code>RgbLibWeb.create({ network, mnemonic })</code> with no other options fails on the
+      first call, and nothing in the error says "DNS". Utexo remains the officially recommended
+      browser vendor, its SDK is still published on npm, and every runtime dependency behind it
+      is gone.
+    </p>
+    <p>The fix is one line of configuration — but you have to know to write it:</p>
+<pre><code>const wallet = await RgbLibWeb.create({
+  network: 'regtest',
+  mnemonic,
+  dataDir: 'zero-server-rgb',
+  indexer: { type: 'esplora', url: 'http://127.0.0.1:30000' },
+  vssUrl: null,          // omit this and it phones a dead host
+})</code></pre>
+
+    <h2>The error that costs an afternoon</h2>
+    <p>With a funded wallet, <code>issueAssetNia()</code> fails:</p>
+<pre><code>RgbLibWebError: Insufficient allocations</code></pre>
+    <p>
+      That is the entire message. No stack hint, no mention of UTXOs. Grepping the
+      <code>.d.ts</code> for <code>createUtxos</code> returns a plain method signature with no
+      comment:
+    </p>
+<pre><code>createUtxos(params: {
+  upTo?: boolean; num?: number; size?: number; feeRate?: number;
+} &amp; Abortable&lt;ReadOptions&gt;): Promise&lt;number&gt;;</code></pre>
+    <div class="callout">
+      <b>The actual requirement:</b> RGB commitments cannot sit on ordinary Bitcoin UTXOs. A
+      UTXO has to be explicitly marked colorable first, which broadcasts a real on-chain
+      transaction, which needs a real confirmation. Only then does
+      <code>issueAssetNia</code> have somewhere to put the seal.
+    </div>
+    <p>So issuance is inherently two-phase:</p>
+<pre><code>// phase 1 — reserve allocations (broadcasts a tx)
+await wallet.createUtxos({ upTo: true, num: 1, size: 2000, feeRate: 1 })
+// ... wait for a block ...
+
+// phase 2 — issue
+const asset = await wallet.issueAssetNia({
+  ticker: 'ZSRGB', name: 'Zero Server RGB Demo', precision: 0, amounts: [1000],
+})</code></pre>
+    <p>
+      This is a protocol-level property, not an SDK bug. But the SDK gives you no way to
+      discover it short of reading rgb-lib's source.
+    </p>
+
+    <h2>What actually ran</h2>
+<pre><code>contractId : rgb:eZSdtiLn-6Ttqj01-jAby79X-aXJ~nRk-0Egy_x_-5~y96b0
+ticker     : ZSRGB    precision 0    issuedSupply 1000
+balance    : settled 1000 / future 1000 / spendable 1000</code></pre>
+    <p>Four consecutive runs, four distinct contract IDs, all clean.</p>
+    <p>Timings, local electrs:</p>
+    <table>
+      <thead><tr><th>Step</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>WASM engine ready</td><td>~1.5 s</td></tr>
+        <tr><td>First <code>getBtcBalance</code></td><td>1.5–2.9 s</td></tr>
+        <tr><td>Subsequent balance refresh</td><td>235–356 ms</td></tr>
+        <tr><td><code>createUtxos</code></td><td>~1 s + 1 block</td></tr>
+        <tr><td><code>issueAssetNia</code></td><td>&lt; 1 s</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Indexers are worse than they look</h2>
+    <p>
+      Before settling on local electrs I stress-tested four public Esplora endpoints at 24-way
+      concurrency:
+    </p>
+    <table>
+      <thead><tr><th>Indexer</th><th>Pass</th><th>Wall time</th></tr></thead>
+      <tbody>
+        <tr><td><code>blockstream.info/signet</code></td><td>24/24</td><td>2,975 ms</td></tr>
+        <tr><td><code>mempool.space/signet</code></td><td>21/24</td><td>474 ms</td></tr>
+        <tr><td><code>mutinynet</code></td><td>21/24</td><td>1,402 ms</td></tr>
+        <tr><td><code>mempool.space/testnet4</code></td><td>21/24</td><td>65,330 ms</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Note the mempool.space oddity: in the browser it reports
+      <code>No 'Access-Control-Allow-Origin' header</code>, yet <code>curl</code> with an
+      explicit <code>Origin:</code> gets <code>ACAO=*</code> back. The cause is that
+      <strong>rate-limit error responses omit the CORS header</strong>, so the browser surfaces a
+      429 as a CORS failure. Sequential requests are all 200 — you only see this under burst
+      load. That's why the default ended up on the slower-but-solid endpoint.
+    </p>
+
+    <h2>On signet faucets</h2>
+    <p>
+      Every one is dead or walled. <code>signetfaucet.com</code> returns 522. The
+      <code>bublina.eu.org</code> family sits behind Turnstile that never clears — and it's not
+      anti-bot working as intended, it's a broken config:
+    </p>
+<pre><code>Failed to execute 'postMessage' on 'DOMWindow': The target origin provided
+('https://challenges.cloudflare.com') does not match the recipient window's
+origin ('https://signet257.bublina.eu.org')
+
+Connecting to 'data:,' violates the following Content Security Policy directive:
+"connect-src 'self' https://hagen.challenges.cloudflare.com ..."</code></pre>
+    <p>
+      The widget's own postMessage target doesn't match the parent origin.
+      <code>cf-turnstile-response</code> stays empty forever. Not solvable client-side.
+    </p>
+    <p>Regtest is the better answer anyway. Two containers, zero third-party dependencies:</p>
+<pre><code>sudo -E docker compose -f docker-compose.yml up -d bitcoin electrs
+# electrs serves Esplora REST on :30000 with --cors "*"
+CLI="docker exec bitcoin bitcoin-cli -regtest -rpcuser=admin1 -rpcpassword=123"
+$CLI createwallet test
+$CLI generatetoaddress 101 "$($CLI -rpcwallet=test getnewaddress '' bech32m)"</code></pre>
+    <p>
+      Two gotchas there: regtest addresses are <code>bcrt1…</code> not <code>tb1p…</code> (same
+      mnemonic, different prefix — the rest of the address matches), and electrs hangs on
+      <code>waiting for bitcoind sync to finish: 0/0 blocks</code> on an empty chain until you
+      mine at least one block.
+    </p>
+
+    <h2>The other six things</h2>
+    <ol>
+      <li><code>listUnspents()</code> puts <code>colorable</code> inside the nested
+        <code>utxo</code> object, not at the top level.</li>
+      <li><code>listAssets()</code> returns <code>{nia, ifa, cfa, uda, bfa}</code>, not an array.</li>
+      <li>A new browser context = new IndexedDB = empty asset list, even though the on-chain
+        commitment is still there (the colored balance still shows). Cross-session persistence
+        needs <code>launchPersistentContext</code> or a consignment import.</li>
+      <li>Vite must exclude the SDK packages from <code>optimizeDeps</code> or esbuild mangles
+        the WASM load.</li>
+      <li><code>generateKeys()</code> returns the mnemonic but doesn't put it anywhere — you have
+        to write it into your UI yourself.</li>
+      <li><code>getBtcBalance()</code> returns <code>{vanilla, colored}</code>, each with
+        <code>{settled, future, spendable}</code>. <code>colored</code> is the RGB-bearing UTXO
+        value, not the asset balance — those are separate.</li>
+    </ol>
+
+    <h2>What's still missing</h2>
+    <p>
+      The gap between "can issue" and "can send" is consignment import/export. Right now an asset
+      is only visible in the browser profile that created it. Everything on-chain is correct; the
+      client-side state just isn't portable yet.
+    </p>
+    <p>
+      Beyond that: RGB21/NFT (<code>issueAssetIfa</code> exists, no UI), and lightning
+      (<code>rgb-lightning-node</code> is the right path for actual RGB payments — this build is
+      on-chain only).
+    </p>
+
+    <h2>Why this matters for the ecosystem</h2>
+    <p>
+      At the Turin hackathon in October (400+ applicants, 24 finalist teams, "Agentic Dollars on
+      Bitcoin"), all ten finalists were applications. Zero developer infrastructure, zero
+      documentation projects. That's a rational response to judging criteria that weigh "does it
+      still work after Sunday" — but it means everyone building the next RGB app has to
+      rediscover the dead DNS and the <code>Insufficient allocations</code> wall for themselves.
+    </p>
+    <p>
+      The whole thing is about 340 lines of frontend plus a WASM blob. It's not a product. It's
+      the floor that should have already existed.
+    </p>
+    <hr>
+    <p class="dim" style="font-size:14px">
+      The issuer described here is live at <a href="/rgb/">pixelox.top/rgb</a>. Source, regtest
+      scripts and the raw measurements ship alongside it.
+    </p>
+
+  </article>
+</div>
+
+<footer class="post-foot">
+  <div class="post-wrap" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;width:100%">
+    <a href="/">← Overview</a>
+    <a href="/rgb/">Open the issuer</a>
+    <a href="/#reality">Reality check</a>
+    <a class="spacer" href="/" style="margin-left:auto">Pixelox RGB</a>
+  </div>
+</footer>
+
+</body>
+</html>
