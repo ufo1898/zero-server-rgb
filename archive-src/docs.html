@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full rules — Pixelox Agent Pass 666</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixelox Agent Pass 666">
+<meta property="og:url" content="/archive/docs.html">
+<meta property="og:title" content="Docs — Pixelox Agent Pass 666">
+<meta property="og:description" content="Full rules: nine-tier pricing, mint eligibility, trait generation, secondary market, contract capability boundary.">
+<meta property="og:image" content="https://pixelox.top/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docs — Pixelox Agent Pass 666">
+<meta name="twitter:description" content="Full rules: nine-tier pricing, mint eligibility, trait generation, secondary market, contract capability boundary.">
+<meta name="twitter:image" content="https://pixelox.top/assets/og.png">
+<meta name="theme-color" content="#07060c"><meta name="description" content="The complete Pixelox Agent Pass 666 rules: supply, a free Founder tier plus ten paid tiers, mint eligibility, on-chain art, market fee, contract capability boundary and risk disclosure.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/app.css?v=20261102v4">
+</head>
+<body>
+<div style="background:#12100a;border-bottom:1px solid #3d3418;color:#c9b478;font:13px/1.6 -apple-system,system-ui,sans-serif;padding:12px 20px;text-align:center">
+  <b>Archived project.</b> Pixelox Agent Pass 666 launched in November 2026. 200 of 200 free Founder slots were claimed;
+  none of the 466 paid slots sold. The domain now hosts
+  <a href="/" style="color:#f7931a">a different project</a>. This page is kept for the record.
+</div>
+
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/archive/docs.html"><i class="brand-mark"></i><b>Pixelox</b><span>AGENT PASS 666</span></a>
+    <div class="nav-links">
+      <a href="/archive/">Archive home</a>
+      <a href="/archive/gallery.html">Gallery</a>
+      <a href="/archive/market.html">Market</a>
+      <a href="/archive/docs.html" class="on">Docs</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <button class="btn sm" data-wallet-btn onclick="doConnect()">Connect Wallet</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="doc">
+    <aside class="doc-toc">
+      <div>Contents</div>
+      <a href="#s1">One-liner</a>
+      <a href="#s2">Supply &amp; pricing</a>
+      <a href="#s3">Mint rules</a>
+      <a href="#s4">Art &amp; metadata</a>
+      <a href="#s5">Secondary market</a>
+      <a href="#s6">Why the free tier is soulbound</a>
+      <a href="#s7">Contract capability boundary</a>
+      <a href="#s8">Where the money goes</a>
+      <a href="#s9">Risk &amp; non-promises</a>
+      <a href="#s10">Contract info</a>
+    </aside>
+
+    <div class="doc-body">
+
+      <h2 id="s1">One-liner</h2>
+      <p>
+        <b>666</b> pixel Agent avatars, with the image and the metadata 100% written into the contract on BNB Chain.
+        Minting has <b>no gate</b> &mdash; any wallet on BNB Chain can call <code>mint()</code>. The first <b>200</b> are <b>free</b>, one per wallet, and they are <b>soulbound</b>: they can never be transferred or sold. The remaining 466 are paid, transferable, starting at <code>0.002 BNB</code> and stepping up by <code>0.0005 BNB</code> every 50 tokens. Passing a referrer address to <code>mint()</code> pays that address <b>20%</b> of the price.
+      </p>
+      <div class="callout">
+        <p>
+          This project has exactly one source of revenue: <b>the mint fee</b>. No token, no staking, no dividends, no roadmap promises,
+          no referral programme beyond the single 20% mint-time payout described above. Buying one is buying a very cheap on-chain pixel image that can never go offline, plus a receipt
+          that you were an early Agent user.
+        </p>
+      </div>
+
+      <h2 id="s2">Supply &amp; pricing</h2>
+      <p>
+        Total supply is fixed at <b>666</b> and cannot be inflated. There is no team reserve — the constructor mints nothing,
+        so <code>totalSupply()</code> starts at 0 and every single token must be paid for.
+      </p>
+      <p>
+        The price is a pure function of <code>tokenId</code>:
+      </p>
+      <p class="mono" style="font-size:13px;padding:10px 14px;background:rgba(255,255,255,.03);border-radius:8px">
+        priceAt(id) = 0 &nbsp;for&nbsp; id ≤ 200<br>priceAt(id) = PRICE_START + tier × PRICE_STEP &nbsp;&nbsp;where&nbsp;&nbsp; tier = (id − 201) / 50
+      </p>
+      <p>
+        <code>PRICE_START = 0.002 BNB</code>, <code>PRICE_STEP = 0.0005 BNB</code>, <code>TIER_SIZE = 50</code>,
+        <code>FREE_QUOTA = 200</code>.
+        Two hundred free Founder tokens plus ten paid tiers of 50 plus a 16-token tail make exactly 666
+        (<code>666 = 200 + 50 × 9 + 16</code>).
+      </p>
+      <table class="table">
+        <thead><tr><th>Tier</th><th>tokenId</th><th>Unit price</th><th>Quantity</th><th>Subtotal</th><th>Frame</th></tr></thead>
+        <tbody>
+          <tr><td><b>Founder</b></td><td class="mono dim">1 – 200</td><td class="mono"><b>FREE</b></td><td class="mono dim">200</td><td class="mono dim">0 BNB</td><td class="dim"><b>soulbound</b></td></tr>
+          <tr><td>Tier 1</td><td class="mono dim">201 – 250</td><td class="mono">0.002000 BNB</td><td class="mono dim">50</td><td class="mono dim">0.1000 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 2</td><td class="mono dim">251 – 300</td><td class="mono">0.002500 BNB</td><td class="mono dim">50</td><td class="mono dim">0.1250 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 3</td><td class="mono dim">301 – 350</td><td class="mono">0.003000 BNB</td><td class="mono dim">50</td><td class="mono dim">0.1500 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 4</td><td class="mono dim">351 – 400</td><td class="mono">0.003500 BNB</td><td class="mono dim">50</td><td class="mono dim">0.1750 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 5</td><td class="mono dim">401 – 450</td><td class="mono">0.004000 BNB</td><td class="mono dim">50</td><td class="mono dim">0.2000 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 6</td><td class="mono dim">451 – 500</td><td class="mono">0.004500 BNB</td><td class="mono dim">50</td><td class="mono dim">0.2250 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 7</td><td class="mono dim">501 – 550</td><td class="mono">0.005000 BNB</td><td class="mono dim">50</td><td class="mono dim">0.2500 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 8</td><td class="mono dim">551 – 600</td><td class="mono">0.005500 BNB</td><td class="mono dim">50</td><td class="mono dim">0.2750 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 9</td><td class="mono dim">601 – 650</td><td class="mono">0.006000 BNB</td><td class="mono dim">50</td><td class="mono dim">0.3000 BNB</td><td class="dim">none</td></tr>
+          <tr><td>Tier 10</td><td class="mono dim">651 – 666</td><td class="mono">0.006500 BNB</td><td class="mono dim">16</td><td class="mono dim">0.1040 BNB</td><td class="dim">final</td></tr>
+        </tbody>
+      </table>
+      <p>A full sell-out corresponds to <b>3.5964 BNB</b> in total mint volume. There is no price-changing function anywhere in the contract — not "we won't change it", there is simply no such entry point in the code.</p>
+      <p class="mut" style="font-size:12.5px">
+        Prices are denominated in BNB, so the dollar figure drifts with the BNB price. 0.002 BNB was about 1.4 USD when the
+        contract was written; it is about 2 USD at BNB ≈ $742. No oracle is involved on purpose — fewer moving parts.
+      </p>
+
+      <h2 id="s3">Mint rules</h2>
+      <h3>Eligibility</h3>
+      <p>
+        There is none. <code>mint()</code> checks the supply counter and nothing else — any address on BNB Chain can call it.
+        Version 3 required holding a <code>.ai Agent ID</code>; that gate was removed in version 4 and cannot be re-added.
+        <code>hasAgentId()</code> still exists in the ABI for compatibility and always returns <code>true</code>.
+      </p>
+      <p>
+        <b>One restriction does apply, to Founder tokens.</b> Token ids 1–200 can never be transferred: <code>transferFrom</code>,
+        <code>safeTransferFrom</code> and <code>list()</code> all revert with <code>SOULBOUND</code>. Paid tokens (201–666) move freely.
+      </p>
+      <h3>Quantity limits</h3>
+      <ul>
+        <li>Max <b>5</b> per transaction (<code>MAX_PER_TX</code>)</li>
+        <li>Max <b>5</b> per address in total (<code>MAX_PER_WALLET</code>)</li>
+        <li>A free Founder token: exactly <b>1</b> per wallet, and <code>mint()</code> rejects any free claim with <code>qty ≠ 1</code></li>
+        <li>666 tokens therefore need at least 293 distinct wallets to sell out (200 free + 93 paid)</li>
+      </ul>
+      <h3>Payment</h3>
+      <p>
+        <code>mint(qty)</code> sums <code>priceAt()</code> over the ids it is about to issue. Sending less reverts with
+        <code>UNDERPAID</code>; sending more is accepted and the excess is refunded in the same transaction. Any extra gas is yours;
+        the contract keeps none of it. A free claim needs <code>msg.value = 0</code> — you pay gas only.
+      </p>
+      <h3>Switches</h3>
+      <p>The owner can pause minting with <code>setMintOpen(false)</code>, but <b>cannot</b> change the price, change the supply, change the free quota, un-soulbound a Founder token, or change the referral rate.</p>
+
+      <h2 id="s4">Art &amp; metadata</h2>
+      <p>
+        Traits are read from different bit ranges of <code>keccak256(abi.encodePacked(PROVENANCE, tokenId))</code>:
+        eight dimensions in total:
+      </p>
+      <table class="table">
+        <thead><tr><th>Dimension</th><th>Values</th><th>Count</th><th>Bit offset</th></tr></thead>
+        <tbody>
+          <tr><td>Head</td><td class="dim">Block / Rounded / Wide</td><td class="mono">5</td><td class="mono dim">seed &gt;&gt; 2</td></tr>
+          <tr><td>Eyes</td><td class="dim">Single / Double / Void / Visor</td><td class="mono">4</td><td class="mono dim">seed &gt;&gt; 6</td></tr>
+          <tr><td>Mouth</td><td class="dim">Line / Dot / Smile / Silent</td><td class="mono">4</td><td class="mono dim">seed &gt;&gt; 10</td></tr>
+          <tr><td>Antenna</td><td class="dim">None / Stalk / Twin / Ears</td><td class="mono">4</td><td class="mono dim">seed &gt;&gt; 14</td></tr>
+          <tr><td>Palette</td><td class="dim">10 bright colors</td><td class="mono">10</td><td class="mono dim">seed &gt;&gt; 18</td></tr>
+          <tr><td>Accent</td><td class="dim">10 outline colors</td><td class="mono">10</td><td class="mono dim">seed &gt;&gt; 22</td></tr>
+          <tr><td>Glow</td><td class="dim">10 glow colors</td><td class="mono">10</td><td class="mono dim">seed &gt;&gt; 26</td></tr>
+          <tr><td>Background</td><td class="dim">4 dark colors</td><td class="mono">4</td><td class="mono dim">seed % 4</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <code>tokenURI()</code> returns base64-encoded JSON, and the <code>image</code> field is a base64-encoded SVG.
+        Both are assembled by the contract on the spot and read no external resource. The <code>attributes</code> order in the JSON is fixed at
+        Tier / Head / Eyes / Mouth / Antenna / Palette / Edition.
+      </p>
+      <p>
+        This site reproduces the same rendering algorithm in the browser, for the gallery's batch display. The rendered result is
+        <b>byte-for-byte identical</b> to the un-framed part of the SVG in the on-chain <code>tokenURI()</code> output — that is guarded by a
+        contract test case, not by a verbal promise. The frame is added by the contract only (<code>svgOf()</code>), because it depends on the tier.
+      </p>
+      <div class="callout">
+        <p>
+          <b>PROVENANCE</b> is a bytes32 written into the constructor at deployment and cannot be modified afterwards. It guarantees that "the rules were nailed down in advance":
+          anyone can recompute exactly the same image from the same PROVENANCE + tokenId, so the project cannot hold back rare pieces for itself once minting opens.
+          It is not a random number, and there is no reveal stage.
+        </p>
+        <p style="margin-bottom:0">
+          This contract reuses the PROVENANCE of the first version, so a given tokenId draws the same face it always did — the only
+          difference is the frame, which is new.
+        </p>
+      </div>
+
+      <h2 id="s5">Secondary market</h2>
+      <p>Market logic lives directly inside the NFT contract: no separate matching contract, and no approval to any third-party marketplace needed.</p>
+      <ul>
+        <li><code>list(tokenId, price)</code> — the holder lists; the price is set by the seller (&gt; 0)</li>
+        <li><code>cancel(tokenId)</code> — only the lister can cancel</li>
+        <li><code>buy(tokenId)</code> — fills at the listing price; no gate of any kind</li>
+      </ul>
+      <p>
+        On a fill <code>MARKET_FEE_BPS = 300</code>, i.e. 3% to the treasury, and the seller receives 97% immediately, with no second claim step.
+        If a listed token is moved away by a direct <code>transferFrom</code>, the listing automatically becomes invalid, so "already sold but still fillable" cannot happen.
+      </p>
+      <p>
+        The contract also declares a 5% royalty through ERC2981 (<code>royaltyInfo</code>). External marketplaces that honour the standard
+        will pay it to the fee recipient; those that ignore ERC2981 will not, and there is nothing the contract can do about that.
+      </p>
+      <p>Direct transfers between wallets, or just giving one to a friend, cost nothing from the contract.</p>
+
+      <h2 id="s6">Why the free tier is soulbound</h2>
+      <p>
+        The first version of this project gave its first 2,000 tokens away free. It lasted one night.
+      </p>
+      <p>
+        On-chain, the aftermath is unambiguous: <b>896 tokens went to 87 addresses</b>. Those addresses averaged 177 lifetime
+        transactions each and a balance of 0.027 BNB; 37% of them minted exactly the 5-per-wallet cap and stopped. They were not
+        users. They were airdrop farms running scripts. The tokens were transferable, so the farms could sell them — that was the
+        whole business model.
+      </p>
+      <p>
+        The second version added a server-side signature so that a free mint required a real X post from the wallet. It worked
+        exactly as designed — the scripts could not get past it. It also revealed the other half of the problem: over the following
+        days, <b>four</b> addresses bothered to complete that flow. The third and fourth versions dropped the free tier entirely;
+        version 4 sold <b>zero</b> in twenty-two hours.
+      </p>
+      <div class="callout">
+        <p style="margin:0">
+          A free tier with transferable tokens buys you scripts. A free tier with soulbound tokens buys you nothing at all — which
+          is exactly the point. There is no arbitrage, so the only people who claim one are people who want the avatar. That is the
+          whole design: give the free tier back, remove the reason to farm it, and let the paid tiers carry the revenue. Version 5
+          went live and had nine distinct wallets claim Founder tokens within three minutes, one each — no farm pattern.
+        </p>
+      </div>
+
+      <h2 id="s7">Contract capability boundary</h2>
+      <p>Spelling out what the owner can and cannot do, so nobody has to guess:</p>
+      <table class="table">
+        <thead><tr><th>Action</th><th>Can owner do it</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Pause / resume minting</td><td><span class="pill on">Yes</span></td><td><code>setMintOpen</code></td></tr>
+          <tr><td>Change the fee recipient</td><td><span class="pill on">Yes</span></td><td><code>setFeeRecipient</code></td></tr>
+          <tr><td>Withdraw accrued fees</td><td><span class="pill on">Yes</span></td><td><code>withdraw</code>, any address</td></tr>
+          <tr><td>Transfer contract ownership</td><td><span class="pill on">Yes</span></td><td><code>transferOwnership</code></td></tr>
+          <tr><td>Change the price</td><td><span class="pill">No</span></td><td><code>constant</code>, no entry point</td></tr>
+          <tr><td>Change supply / inflate</td><td><span class="pill">No</span></td><td><code>MAX_SUPPLY</code> is a constant</td></tr>
+          <tr><td>Change the tier size</td><td><span class="pill">No</span></td><td><code>TIER_SIZE</code> is a constant</td></tr>
+          <tr><td>Re-enable a mint gate</td><td><span class="pill">No</span></td><td>not in the contract</td></tr>
+          <tr><td>Change PROVENANCE</td><td><span class="pill">No</span></td><td>immutable</td></tr>
+          <tr><td>Touch someone else's token</td><td><span class="pill">No</span></td><td>there is no admin transfer</td></tr>
+          <tr><td>Change the market fee or royalty</td><td><span class="pill">No</span></td><td>constants, 300 and 500 bps</td></tr>
+          <tr><td>Get more than one free Founder token</td><td><span class="pill">No</span></td><td>1 per wallet, enforced in the contract</td></tr>
+          <tr><td>Un-soulbound a Founder token</td><td><span class="pill">No</span></td><td>the check is on the token id, not on a flag</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="s8">Where the money goes</h2>
+      <p>Mint revenue accrues to the contract and is withdrawn by the owner, in one transaction, to any address. There is no per-transaction splitting and no referral accounting:</p>
+      <ul>
+        <li><b>100%</b> of mint revenue to the treasury (<code>feeRecipient</code>)</li>
+        <li><b>3%</b> of secondary-market fills to the treasury, <b>97%</b> to the seller immediately</li>
+        <li><b>5%</b> declared as an ERC2981 royalty for external marketplaces</li>
+      </ul>
+      <p>None of it flows into a "holder dividend pool" — the reason is in the next section.</p>
+
+      <h2 id="s9">Risk &amp; non-promises</h2>
+      <p><b>What is not promised:</b></p>
+      <ul>
+        <li>No promised floor price, no promised buyback, no promised yield or APR of any kind</li>
+        <li>No promised exchange listings, no promised partners, no promised "ecosystem value"</li>
+        <li>No promise of any future utility. This Pass is what it is now, and that is what it stays</li>
+      </ul>
+      <p><b>Risks you should accept:</b></p>
+      <ul>
+        <li><b>The paid tiers may sell very few, or none.</b> The free tier generates wallets, not revenue; the honest base case for paid tokens is single digits</li>
+        <li>The 200 Founder tokens cannot be resold, so they will never appear on the secondary market — that is by design, not a bug</li>
+        <li>Among 666 pixel images of the same kind, a collision is possible (combination space 768,000 — unlikely, but not impossible)</li>
+        <li>Secondary-market liquidity depends entirely on whether anyone bids; the contract provides no market making at all</li>
+        <li>The contract may contain bugs. It has had no third-party audit, only a complete local end-to-end test run (82 assertions, including a full 666-token sell-out)</li>
+      </ul>
+      <div class="callout">
+        <p style="margin:0">
+          <b>On "why there is no dividend":</b> we did the math — assume all 1.904 BNB of paid tiers sells out and 100% is distributed to the 666 holders;
+          that is 0.0054 BNB each, a few dollars at the exchange rate when this was written. Bringing reentrancy attack surface and
+          gas cost into the contract for that amount would be trading safety for a gimmick. Not doing it.
+        </p>
+      </div>
+
+      <h2 id="s10">Contract info</h2>
+      <table class="table">
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Network</td><td class="mono">BNB Smart Chain (chainId 56)</td></tr>
+          <tr><td>Contract address</td><td class="mono" id="cAddr">0xff5c3878d5577c4178654196e1db4c511d2dfd27</td></tr>
+          <tr><td>Standard</td><td class="mono">ERC-721 + ERC2981 (hand-written, no OpenZeppelin dependency)</td></tr>
+          <tr><td>Solidity</td><td class="mono">0.8.24</td></tr>
+          <tr><td>Runtime bytecode</td><td class="mono">22,068 B</td></tr>
+          <tr><td>PROVENANCE</td><td class="mono" style="font-size:11.5px">0xf33d1f95ef57b92d213d9bd3c34ac3507d884f9a1070b7b068fa03608ed3e926</td></tr>
+          <tr><td>PROVENANCE source</td><td class="mono">keccak256(utf8("PIXELOX-AGENT-PASS-V1"))</td></tr>
+          <tr><td>Mint gate</td><td class="mono">none (v4)</td></tr>
+          <tr><td>Market fee</td><td class="mono">300 bps (3%)</td></tr>
+          <tr><td>ERC2981 royalty</td><td class="mono">500 bps (5%)</td></tr>
+          <tr><td>Deploy block</td><td class="mono">130,445,602 · 2026-10-29 17:01:26 (+08)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout" style="margin-top:20px">
+        <b>Reproducible build from source</b> (BscScan no longer offers free source verification for BSC, so here is a fingerprint you can check yourself)
+        <table class="table" style="margin-top:12px">
+          <tbody>
+            <tr><td>Compiler</td><td class="mono">solc 0.8.24 · optimizer enabled · runs 200 · viaIR off</td></tr>
+            <tr><td>Constructor args</td><td class="mono" style="font-size:11.5px">(0x60B9…022F, 0xf4b4…7381, 0xf33d1f95…3e926)</td></tr>
+            <tr><td>Deployment transaction</td><td class="mono" style="font-size:11.5px">0x7cb867fe9973b0b584c2fbe938a6d3070965831d2c2b36729eb0a571a78e2951</td></tr>
+            <tr><td>creation length</td><td class="mono">21,224 B</td></tr>
+            <tr><td>creation keccak256</td><td class="mono" style="font-size:11.5px">0xb90860c27cf0dea3f1607d545f1c7d853a597c7ce0cbddd7bdcc7707f3ca73ef</td></tr>
+            <tr><td>Runtime keccak256</td><td class="mono" style="font-size:11.5px">0xcddb844311df9a52ca94a28ba57e93da819bb80ba3b05a635d6e9da6e8496717</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">
+          Compile <span class="mono">PixeloxAgentPassV3.sol</span> with the compiler settings above, append the three ABI-encoded constructor args,
+          and keccak256 of the resulting byte string equals <span class="mono">0xb90860c…73ef</span> — the same value the deployment
+          transaction carries on-chain. As long as that number matches, the code running on-chain is this source, with no section of it swapped in afterwards.
+        </p>
+      </div>
+
+      <p style="margin-top:18px">
+        <a class="btn sm" id="scanBtn" href="https://bscscan.com/token/0xff5c3878d5577c4178654196e1db4c511d2dfd27" target="_blank" rel="noopener">View contract on BscScan</a>
+        <a class="btn sm ghost" href="/archive/gallery.html" style="margin-left:8px">See the gallery</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Pixelox Agent Pass 666 · BNB Chain</span>
+    <span class="f-addr" id="fAddr">Contract: <a href="https://bscscan.com/token/0xff5c3878d5577c4178654196e1db4c511d2dfd27" target="_blank" rel="noopener">0xff5c3878d5577c4178654196e1db4c511d2dfd27</a></span>
+    <div class="f-links">
+      <a href="/archive/">Archive home</a>
+      <a href="/archive/gallery.html">Gallery</a>
+      <a href="/archive/market.html">Market</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:14px">
+    <span class="mut" style="font-size:11.5px;line-height:1.6">
+      This page describes the on-chain behavior of the contract only. It is not investment advice. Digital asset prices are volatile and can go to zero. Do your own research.
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/ethers.umd.min.js?v=20261102v4"></script>
+<script src="/assets/config.js?v=20261102v4"></script>
+<script src="/assets/chain.js?v=20261102v4"></script>
+<script>
+function doConnect() {
+  PZ.connect().then(() => { PZ.paintWallet(); }).catch((e) => {
+    PZ.toast((e && (e.shortMessage || e.message)) || "Connection failed", "err");
+  });
+}
+(async function init() {
+  try { await PZ.boot(); } catch (e) {}
+  try {
+    PZ.paintWallet();
+    PZ.hookWallet();
+    const addr = PZ.CFG.CONTRACT;
+    if (PZ.deployed()) {
+      el("cAddr").innerHTML = '<a href="https://bscscan.com/token/' + addr + '" target="_blank" rel="noopener">' + addr + '</a>';
+      const b = el("scanBtn");
+      const f = el("fAddr");
+      if (f) f.innerHTML = 'Contract: <a href="' + PZ.addrLink(addr) + '" target="_blank" rel="noopener">' + addr + '</a>';
+    }
+  } catch (e) {}
+  function el(id) { return document.getElementById(id); }
+})();
+</script>
+</body>
+</html>

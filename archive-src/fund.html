@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the money goes — Pixelox Agent Pass 666 revenue ledger</title>
+<meta name="description" content="Every wei of mint revenue stays inside the contract as accruedFees until it is paid out to a buyback or a promotion spend. Live numbers read straight from the contract, plus the buyback rule that caps every purchase at the mint price.">
+<meta property="og:title" content="Where the money goes — Pixelox revenue ledger">
+<meta property="og:description" content="Revenue accrues inside the contract and cannot be spent quietly. 100% of it goes to buying passes back off the market and to promotion. Every number on this page is read from the contract.">
+<meta property="og:image" content="https://pixelox.top/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="/archive/fund.html">
+<link rel="icon" href="/favicon.svg">
+<style>
+  :root{--bg:#0b0b12;--panel:#12141f;--panel2:#171a26;--line:#232637;--fg:#e8e9f2;--dim:#9aa0b5;--teal:#2ec4b6;--violet:#9d4edd;--gold:#ffd166;--red:#ff5d73;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);padding:18px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.04em;font-size:14px}
+  nav a{color:var(--dim);text-decoration:none;margin-left:16px;font-size:14px}
+  nav a:hover{color:var(--teal)}
+  nav a.on{color:var(--teal)}
+  h1{font-size:36px;line-height:1.15;margin:40px 0 14px;letter-spacing:-.02em}
+  h1 em{color:var(--teal);font-style:normal}
+  .lede{color:var(--dim);max-width:780px;font-size:16.5px}
+  h2{font-size:20px;margin:44px 0 12px;letter-spacing:-.01em}
+  h3{font-size:15px;margin:22px 0 6px;color:var(--teal)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:24px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{display:block;font-size:23px;line-height:1.25;font-variant-numeric:tabular-nums}
+  .stat span{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+  .bar{margin:22px 0 6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;height:12px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--teal));transition:width .6s}
+  .barlabel{display:flex;justify-content:space-between;color:var(--dim);font-size:12.5px;margin-bottom:20px}
+  .rule{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(35,38,55,.7)}
+  .rule .n{flex:0 0 30px;height:30px;border-radius:50%;background:rgba(46,196,182,.12);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .rule b{display:block;margin-bottom:3px}
+  .rule p{margin:0;color:var(--dim);font-size:14px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:13.5px}
+  th{text-align:left;color:var(--dim);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid rgba(35,38,55,.55)}
+  code{background:#000;padding:2px 6px;border-radius:4px;color:var(--teal);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .box{margin:18px 0;padding:16px 18px;border-left:3px solid var(--gold);background:rgba(255,209,102,.06);border-radius:6px;font-size:14.5px}
+  .box.teal{border-color:var(--teal);background:rgba(46,196,182,.07)}
+  .box.red{border-color:var(--red);background:rgba(255,93,115,.06)}
+  .box b{color:var(--fg)}
+  .phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+  .ph{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.55}
+  .ph.active{border-color:var(--teal);background:rgba(46,196,182,.06)}
+  .ph .k{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+  .ph b{font-size:15px}
+  footer{border-top:1px solid var(--line);padding:24px 0 60px;color:var(--dim);font-size:13px;margin-top:50px}
+  .stale{color:var(--red);font-size:12.5px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">PIXELOX · AGENT PASS 666</div>
+  <nav>
+    <a href="/archive/docs.html">Mint</a>
+    <a href="/archive/founders.html">Founders</a>
+    <a href="/archive/gallery.html">Gallery</a>
+    <a href="/archive/market.html">Market</a>
+    <a href="/archive/fund.html" class="on">Fund</a>
+    <a href="/archive/docs.html">Docs</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Every wei of revenue goes back into <em>the collection</em></h1>
+  <p class="lede">
+    Not to a founder wallet, not to a marketing agency, not to a "team allocation". Mint revenue accrues
+    inside the contract as <code>accruedFees</code>, where nobody can move it quietly — paying it out
+    requires a <code>withdraw(to)</code> call that emits a <code>Withdrawn</code> event on-chain forever.
+    This page reads those numbers straight from the contract every time it loads.
+  </p>
+
+  <div class="grid" id="stats">
+    <div class="stat"><b id="sAccrued">—</b><span>Revenue unspent (in contract)</span></div>
+    <div class="stat"><b id="sBought">—</b><span>Passes bought back</span></div>
+    <div class="stat"><b id="sFloor">—</b><span>Lowest listing</span></div>
+    <div class="stat"><b id="sListings">—</b><span>Active listings</span></div>
+    <div class="stat"><b id="sSold">—</b><span>Passes minted for money</span></div>
+    <div class="stat"><b id="sPhase">—</b><span>Current phase</span></div>
+  </div>
+
+  <div class="bar"><i id="buyBar"></i></div>
+  <div class="barlabel">
+    <span id="buyText">Reading contract…</span>
+    <span id="buyTarget"></span>
+  </div>
+
+  <h2>Three rules that cannot be edited after the fact</h2>
+
+  <div class="rule">
+    <div class="n">1</div>
+    <div>
+      <b>Revenue sits in the contract, not in a wallet.</b>
+      <p>
+        Every paid mint adds to <code>accruedFees</code>, a public number. Moving it out is a single call,
+        <code>withdraw(to)</code>, which emits <code>Withdrawn(address,uint256)</code> — indexable, permanent,
+        and impossible to do in private. There is no off-chain treasury to raid, because there is no treasury.
+      </p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="n">2</div>
+    <div>
+      <b>Buybacks never chase. Hard cap at the mint price.</b>
+      <p>
+        The fund only ever lifts the cheapest listing, and never pays more than <code>0.002 BNB</code> —
+        the Tier 1 mint price. If the floor is above that, nothing is bought and the money keeps accruing.
+        No bid-wars, no wash-trading to fake a floor, no buying our own listings above issue price.
+      </p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="n">3</div>
+    <div>
+      <b>Whatever gets bought back never comes back to market.</b>
+      <p>
+        Repurchased passes are held, not relisted. The counter above reads <code>balanceOf(owner)</code>
+        live — right now it is <b>0</b>, which is the honest state of a collection that has sold nothing.
+        As buybacks execute, that number can only grow.
+      </p>
+    </div>
+  </div>
+
+  <h2>How the money splits, by size</h2>
+  <p class="lede" style="font-size:14.5px;margin-top:0">
+    Splits are not a fixed slogan; they change with how much is actually there. At a few dollars,
+    every cent into promotion buys nothing, while one buyback creates the collection's first real price.
+  </p>
+  <div class="phase" id="phases">
+    <div class="ph" id="ph1">
+      <div class="k">Phase 1 · under 0.02 BNB</div>
+      <b>100% buyback</b><br>
+      Promotion budget is $0. Not because we are cheap — because $4 of ads cannot buy what one completed
+      market sale proves.
+    </div>
+    <div class="ph" id="ph2">
+      <div class="k">Phase 2 · 0.02 – 0.2 BNB</div>
+      <b>70% buyback / 30% promotion</b><br>
+      Promotion starts once it can pay for something. Every spend gets a transaction hash or a public
+      receipt on this page.
+    </div>
+    <div class="ph" id="ph3">
+      <div class="k">Phase 3 · above 0.2 BNB</div>
+      <b>50% buyback / 30% promotion / 20% floor defence</b><br>
+      At this size the fund can defend a floor rather than just nibble at it.
+    </div>
+  </div>
+
+  <div class="box teal">
+    <b>Why the first sale has to come from someone else.</b>
+    The owner wallet holds <b id="sOwnerBal">—</b> BNB. A single Tier 1 pass costs 0.002 BNB. That means the
+    project cannot buy its own first pass even if it wanted to — so there is no self-dealing, no wash trade,
+    and no fake volume on this graph. The first paid mint on this contract can only come from an outside wallet.
+    Check it yourself: <a id="ownerLink" href="https://bscscan.com/address/0xf4b44ed777db4f2bec3f0cb5abe0c2ca0ee47381" target="_blank" rel="noopener">owner address</a>.
+  </div>
+
+  <h2>Spending ledger</h2>
+  <p class="lede" style="font-size:14.5px;margin-top:0">
+    Every payout is listed here with its transaction hash. Empty rows are not a promise being dodged —
+    the fund balance is currently <b id="sAccrued2">—</b> BNB, so there has been nothing to spend.
+  </p>
+  <table>
+    <thead><tr><th>Date</th><th>Purpose</th><th>Amount</th><th>Transaction</th></tr></thead>
+    <tbody id="ledger">
+      <tr><td colspan="4" style="color:var(--dim)">No payouts yet — the contract has accrued nothing.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box red">
+    <b>What this is not.</b> This is not a yield, a dividend, a revenue share, or an investment contract.
+    Holding a pass gives you no claim on <code>accruedFees</code> and no expectation of profit from anyone's
+    effort. This page documents where money goes; it does not promise money comes back to you.
+  </div>
+
+  <p class="stale" id="stale"></p>
+</main>
+
+<footer><div class="wrap">
+  Numbers read from <span class="mono">0xff5c3878d5577c4178654196e1db4c511d2dfd27</span> on BNB Smart Chain ·
+  contract state is the only source of truth on this page ·
+  <a href="/archive/docs.html">mint</a> · <a href="/archive/founders.html">roster</a> · <a href="/archive/market.html">market</a>
+</div></footer>
+
+<script src="/assets/ethers.umd.min.js"></script>
+<script>
+(function () {
+  var CONTRACT = '0xff5c3878d5577c4178654196e1db4c511d2dfd27';
+  var RPCS = [
+    'https://bsc-rpc.publicnode.com',
+    'https://bsc-dataseed.bnbchain.org',
+    'https://bsc.drpc.org'
+  ];
+  var ABI = [
+    'function accruedFees() view returns (uint256)',
+    'function owner() view returns (address)',
+    'function balanceOf(address) view returns (uint256)',
+    'function activeListingCount() view returns (uint256)',
+    'function activeListings(uint256,uint256) view returns (uint256[],(address,uint96,bool)[])',
+    'function totalSupply() view returns (uint256)',
+    'function FREE_QUOTA() view returns (uint256)',
+    'function PRICE_START() view returns (uint256)'
+  ];
+  var PRICE_START_BNB = 0.002;
+  var PHASE2 = 0.02, PHASE3 = 0.2;
+
+  function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+  function fmt(x, d) { return x.toFixed(d === undefined ? 4 : d).replace(/0+$/, '').replace(/\.$/, ''); }
+
+  async function pick() {
+    for (var i = 0; i < RPCS.length; i++) {
+      try {
+        var p = new ethers.JsonRpcProvider(RPCS[i], 56, { staticNetwork: true });
+        await p.getBlockNumber();
+        return p;
+      } catch (e) { /* next */ }
+    }
+    return null;
+  }
+
+  (async function main() {
+    var provider = await pick();
+    if (!provider) {
+      set('buyText', 'RPC unreachable — numbers below may be stale.');
+      return;
+    }
+    var c = new ethers.Contract(CONTRACT, ABI, provider);
+
+    var accrued = 0, owner = null, listings = 0, floor = null, ts = 0, freeQ = 200, ownerBal = 0, ownBnB = 0;
+    try {
+      var r = await Promise.all([
+        c.accruedFees(), c.owner(), c.activeListingCount(), c.totalSupply(),
+        c.FREE_QUOTA(), c.activeListings(0, 50)
+      ]);
+      accrued = Number(ethers.formatEther(r[0]));
+      owner = r[1];
+      listings = Number(r[2]);
+      ts = Number(r[3]);
+      freeQ = Number(r[4]);
+      var ids = r[5][0], rows = r[5][1];
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i][2]) {
+          var p = Number(ethers.formatEther(rows[i][1]));
+          if (p > 0 && (floor === null || p < floor)) floor = p;
+        }
+      }
+      ownerBal = Number(await c.balanceOf(owner));
+      ownBnB = Number(ethers.formatEther(await provider.getBalance(owner)));
+    } catch (e) {
+      set('stale', 'Read error: ' + (e.shortMessage || e.message) + ' — refresh to retry.');
+    }
+
+    set('sAccrued', fmt(accrued, 6) + ' BNB');
+    set('sAccrued2', fmt(accrued, 6));
+    set('sBought', String(ownerBal));
+    set('sFloor', floor === null ? 'none' : fmt(floor) + ' BNB');
+    set('sListings', String(listings));
+    set('sSold', String(Math.max(0, ts - freeQ)));
+    set('sOwnerBal', ownBnB.toFixed(6));
+    if (owner) {
+      document.getElementById('ownerLink').href = 'https://bscscan.com/address/' + owner;
+      document.getElementById('ownerLink').textContent = owner;
+    }
+
+    var phase = accrued < PHASE2 ? 1 : (accrued < PHASE3 ? 2 : 3);
+    set('sPhase', 'Phase ' + phase);
+    for (var k = 1; k <= 3; k++) {
+      var el = document.getElementById('ph' + k);
+      if (el) el.className = 'ph' + (k === phase ? ' active' : '');
+    }
+
+    // 距离第一次回购
+    var need = Math.max(0, PRICE_START_BNB - accrued);
+    var mints = Math.ceil(need / PRICE_START_BNB);
+    var pct = Math.min(100, (accrued / PRICE_START_BNB) * 100);
+    document.getElementById('buyBar').style.width = pct.toFixed(1) + '%';
+    if (need <= 0) {
+      set('buyText', 'Fund can cover one buyback at the mint price — first listing under 0.002 BNB gets lifted.');
+    } else {
+      set('buyText', 'Needs ' + fmt(need, 6) + ' BNB more for the first buyback — that is ' +
+        mints + ' more paid mint' + (mints === 1 ? '' : 's') + ' at 0.002 BNB.');
+    }
+    set('buyTarget', 'target 0.002 BNB (Tier 1 mint price)');
+
+    if (listings > 0 && floor !== null) {
+      var rows2 = document.getElementById('ledger');
+      rows2.rows[0].cells[0].textContent = '—';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

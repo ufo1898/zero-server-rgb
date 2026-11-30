@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market — Pixelox Agent Pass</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixelox Agent Pass">
+<meta property="og:url" content="/archive/market.html">
+<meta property="og:title" content="Market — Pixelox Agent Pass">
+<meta property="og:description" content="An on-chain secondary market: listing, cancelling and filling all happen inside the contract. A 3% fee goes to the treasury, and the seller receives 97% instantly.">
+<meta property="og:image" content="https://pixelox.top/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Market — Pixelox Agent Pass">
+<meta name="twitter:description" content="An on-chain secondary market: listing, cancelling and filling all happen inside the contract. A 3% fee goes to the treasury, and the seller receives 97% instantly.">
+<meta name="twitter:image" content="https://pixelox.top/assets/og.png">
+<meta name="theme-color" content="#07060c"><meta name="description" content="Pixelox's built-in secondary market: listing, cancelling and filling all happen inside the contract. The platform takes 3%, and the seller receives 97% instantly.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/app.css?v=20261102v4">
+<style>
+  .mk-wrap { padding: 42px 0 70px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+  .tabs button {
+    border: 0; background: transparent; cursor: pointer;
+    padding: 11px 16px; font-size: 14px; color: var(--text-2);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tabs button.on { color: var(--text); border-bottom-color: var(--violet); }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  .mk-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .mk-bar .grow { flex: 1; }
+  .kpi { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 22px; }
+  .kpi div { font-size: 12px; color: var(--muted); }
+  .kpi b { display: block; font-family: var(--mono); font-size: 19px; color: var(--text); font-weight: 600; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/archive/docs.html"><i class="brand-mark"></i><b>Pixelox</b><span>Agent Pass</span></a>
+    <div class="nav-links">
+      <a href="/archive/docs.html">Mint</a>
+      <a href="/archive/gallery.html">Gallery</a>
+      <a href="/archive/market.html" class="on">Market</a>
+      <a href="/archive/docs.html">Docs</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <button class="btn sm" data-wallet-btn onclick="doConnect()">Connect Wallet</button>
+  </div>
+</nav>
+
+<div class="wrap mk-wrap">
+  <div class="sec-head">
+    <div class="sec-kicker">Marketplace</div>
+    <h2>Built-in market</h2>
+    <p>No third-party matching, no approval to anyone else's contract. Listing and filling both happen inside this single contract: the seller gets 97%, 3% goes to the treasury. This page reads from and sends transactions to this contract only.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="on" data-tab="sell" onclick="tab('sell')">For sale</button>
+    <button data-tab="mine" onclick="tab('mine')">Mine</button>
+    <button data-tab="aff" onclick="tab('aff')">Royalty &amp; fees</button>
+  </div>
+
+  <div class="panel on" id="p-sell">
+    <div class="kpi">
+      <div>Active listings<b id="kCount">—</b></div>
+      <div>Floor ask<b id="kFloor">—</b></div>
+      <div>Market fee<b id="kFee">—</b></div>
+    </div>
+    <div class="market-grid" id="sellGrid"></div>
+    <div class="empty" id="sellEmpty" style="display:none">No Agent Pass is listed right now. To sell one, list it from the “Mine” tab.</div>
+    <div class="mk-bar" style="margin-top:20px">
+      <button class="btn sm ghost" id="prevBtn" onclick="page(-1)">← Previous</button>
+      <span class="pg-now mono" id="pgNow" style="font-size:13px;color:var(--text-2)">—</span>
+      <button class="btn sm ghost" id="nextBtn" onclick="page(1)">Next →</button>
+    </div>
+  </div>
+
+  <div class="panel" id="p-mine">
+    <div class="empty" id="mineEmpty" style="display:none">Connect a wallet and this tab lists the Agent Passes you hold, ready to be listed.</div>
+    <div id="ownedList"></div>
+    <div id="mineFoot" style="margin-top:16px;display:none">
+      <button class="btn sm" onclick="setApproval()">Approve this contract once for everything (makes listing easier)</button>
+      <span class="mut" style="font-size:12px;margin-left:10px">You can list without approving: the contract lets the owner call list() directly.</span>
+    </div>
+  </div>
+
+  <div class="panel" id="p-aff">
+    <div class="kpi">
+      <div>Royalty (ERC2981)<b id="kRoyalty">—</b></div>
+      <div>Market fee<b id="kMktFee">—</b></div>
+      <div>Unclaimed mint revenue<b id="kUnclaimed">—</b></div>
+    </div>
+    <p class="mut" style="font-size:12.5px;margin-top:14px;max-width:62ch">
+      There is no referral programme in this contract. The 5% royalty is declared through
+      <span class="mono">royaltyInfo()</span> (ERC2981), so external marketplaces that honour the standard will pay it
+      to the fee recipient. The 3% is only taken when a listing is filled here, inside the contract — plain
+      wallet-to-wallet transfers cost nothing.
+    </p>
+    <p class="mut" style="font-size:12.5px;margin-top:10px;max-width:62ch">
+      Mint revenue accrues to the contract and is withdrawn by the owner to the fee recipient address. Nothing
+      is distributed to holders — no dividends, no buyback, no floor.
+    </p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Pixelox Agent Pass · BNB Chain</span>
+    <span class="f-addr" id="fAddr">Contract: —</span>
+    <div class="f-links">
+      <a href="/archive/docs.html">Mint</a>
+      <a href="/archive/gallery.html">Gallery</a>
+      <a href="/archive/docs.html">Full rules</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/ethers.umd.min.js?v=20261111v1"></script>
+<script src="/assets/config.js?v=20261111v1"></script>
+<script src="/assets/art.js?v=20261111v1"></script>
+<script src="/assets/chain.js?v=20261111v1"></script>
+<script>
+const PAGE = 24;
+let WALLET = null, OFFSET = 0, TOTAL = 0, CUR = "sell";
+
+function el(id) { return document.getElementById(id); }
+
+function tab(name) {
+  CUR = name;
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
+  ["sell", "mine", "aff"].forEach((k) => el("p-" + k).classList.toggle("on", k === name));
+  if (name === "sell") loadSell();
+  if (name === "mine") loadMine();
+  if (name === "aff") loadFee();
+}
+
+async function doConnect() {
+  try {
+    WALLET = await PZ.connect();
+    PZ.paintWallet();
+    tab(CUR);
+  } catch (e) { PZ.toast((e && (e.message || e.shortMessage)) || "Connection failed", "err"); }
+}
+
+function artOf(p) {
+  return {
+    id: Number(p[0]), head: Number(p[1]), eyes: Number(p[2]), mouth: Number(p[3]),
+        antenna: Number(p[4]), body: Number(p[5]), accent: Number(p[6]),
+        glow: Number(p[7]), bg: Number(p[8]), tier: Number(p[9])
+  };
+}
+
+/* ── For sale ─────────────────────────────────────────── */
+async function loadSell() {
+  const c = PZ.read();
+  if (!c) { el("sellEmpty").style.display = "block"; el("sellEmpty").textContent = "The contract address is not configured yet."; return; }
+  try {
+    TOTAL = Number(await c.activeListingCount());
+    const pages = Math.max(1, Math.ceil(TOTAL / PAGE));
+    if (OFFSET >= TOTAL) OFFSET = Math.max(0, (pages - 1) * PAGE);
+    el("kCount").textContent = PZ.int(TOTAL);
+    el("pgNow").textContent = TOTAL ? (Math.floor(OFFSET / PAGE) + 1) + " / " + pages : "—";
+    el("prevBtn").disabled = OFFSET <= 0;
+    el("nextBtn").disabled = OFFSET + PAGE >= TOTAL;
+
+    const feeBps = Number(await c.MARKET_FEE_BPS());
+    el("kFee").textContent = (feeBps / 100).toFixed(1) + "%";
+
+    if (!TOTAL) {
+      el("sellGrid").innerHTML = "";
+      el("sellEmpty").style.display = "block";
+      el("kFloor").textContent = "—";
+      return;
+    }
+    el("sellEmpty").style.display = "none";
+
+    const res = await c.activeListings(OFFSET, PAGE);
+    const ids = res.ids || res[0];
+    const ls = res.ls || res[1];
+    let floor = null;
+    for (const l of ls) { const p = BigInt(l.price); if (floor === null || p < floor) floor = p; }
+    el("kFloor").textContent = floor === null ? "—" : PZ.bnb(floor, 4) + " BNB";
+
+    const grid = el("sellGrid");
+    grid.innerHTML = "";
+    for (let i = 0; i < ids.length; i++) {
+      const id = Number(ids[i]);
+      const l = ls[i];
+      const rows = await c.traitsBatch(id, 1);
+      const p = rows.length ? artOf(rows[0]) : null;
+      const div = document.createElement("div");
+      div.className = "listing";
+      div.innerHTML =
+        (p ? '<img loading="lazy" src="' + PixeloxArt.dataUri(p) + '" alt="">' : '<div style="width:84px;height:84px"></div>') +
+        '<div class="l-body">' +
+          '<div class="l-id">#' + id + '</div>' +
+          '<div class="l-price">' + PZ.bnb(l.price, 4) + '<small>BNB</small></div>' +
+          '<div class="l-seller">Seller ' + PZ.short(l.seller) + '</div>' +
+          '<button class="btn sm btn-primary" data-id="' + id + '" data-price="' + l.price.toString() + '">Buy</button>' +
+        '</div>';
+      div.querySelector("button").onclick = (ev) => doBuy(Number(ev.target.dataset.id), BigInt(ev.target.dataset.price), ev.target);
+      grid.appendChild(div);
+    }
+  } catch (e) {
+    PZ.toast("Failed to load listings: " + ((e && e.message) || e), "err");
+  }
+}
+
+function page(d) {
+  const next = OFFSET + d * PAGE;
+  if (next < 0 || next >= TOTAL) return;
+  OFFSET = next;
+  loadSell();
+}
+
+async function doBuy(id, price, btn) {
+  if (!WALLET) { doConnect(); return; }
+  const sc = PZ.signerContract();
+  try {
+    btn.disabled = true; btn.textContent = "Confirming…";
+    const tx = await sc.buy(id, { value: price });
+    PZ.toast("Submitted, waiting for confirmation…");
+    await tx.wait();
+    PZ.toast("Bought #" + id, "ok");
+    await loadSell();
+  } catch (e) {
+    PZ.toast((e && (e.shortMessage || e.reason || e.message)) || "Buy failed", "err");
+    btn.disabled = false; btn.textContent = "Buy";
+  }
+}
+
+/* ── Mine ─────────────────────────────────────────────── */
+async function loadMine() {
+  const box = el("ownedList");
+  if (!WALLET) {
+    box.innerHTML = "";
+    el("mineEmpty").style.display = "block";
+    el("mineFoot").style.display = "none";
+    return;
+  }
+  el("mineEmpty").style.display = "none";
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    const c = PZ.read();
+    const bal = Number(await c.balanceOf(WALLET));
+    if (!bal) {
+      box.innerHTML = "";
+      el("mineEmpty").style.display = "block";
+      el("mineEmpty").textContent = "This address holds no Agent Pass.";
+      el("mineFoot").style.display = "none";
+      return;
+    }
+    const ids = [];
+    for (let i = 0; i < bal; i++) ids.push(Number(await c.tokenOfOwnerByIndex(WALLET, i)));
+    ids.sort((a, b) => a - b);
+
+    let rows = [];
+    for (const id of ids) {
+      const r = await c.traitsBatch(id, 1);
+      const p = r.length ? artOf(r[0]) : null;
+      const l = await c.listings(id);
+      rows.push({ id, p, l });
+    }
+    box.innerHTML = rows.map((r) =>
+      '<div class="owned-row">' +
+        (r.p ? '<img src="' + PixeloxArt.dataUri(r.p) + '" alt="">' : '<div style="width:46px;height:46px"></div>') +
+        '<div>' +
+          '<div class="o-id">#' + r.id + '</div>' +
+          '<div class="o-sub">' + (r.l.active
+            ? 'Listed at ' + PZ.bnb(r.l.price, 4) + ' BNB'
+            : (r.p ? PixeloxArt.TIER_NAMES[r.p.tier] : '')) + '</div>' +
+        '</div>' +
+        '<div class="o-actions">' +
+          (r.l.active
+            ? '<button class="btn sm" data-cancel="' + r.id + '">Cancel</button>'
+            : '<input data-price-for="' + r.id + '" placeholder="Price in BNB" inputmode="decimal">' +
+              '<button class="btn sm" data-list="' + r.id + '">List</button>') +
+        '</div>' +
+      '</div>').join("");
+
+    box.querySelectorAll("[data-list]").forEach((b) => {
+      b.onclick = () => doList(Number(b.dataset.list), box.querySelector('[data-price-for="' + b.dataset.list + '"]').value, b);
+    });
+    box.querySelectorAll("[data-cancel]").forEach((b) => {
+      b.onclick = () => doCancel(Number(b.dataset.cancel), b);
+    });
+    el("mineFoot").style.display = bal > 0 ? "block" : "none";
+  } catch (e) {
+    box.innerHTML = '<div class="empty">Failed to load: ' + ((e && e.message) || e) + '</div>';
+  }
+}
+
+async function doList(id, priceStr, btn) {
+  if (!priceStr || isNaN(Number(priceStr)) || Number(priceStr) <= 0) {
+    PZ.toast("Enter a valid price", "err"); return;
+  }
+  const sc = PZ.signerContract();
+  try {
+    btn.disabled = true; btn.textContent = "…";
+    const price = ethers.parseEther(String(priceStr));
+    const tx = await sc.list(id, price);
+    await tx.wait();
+    PZ.toast("#" + id + " listed at " + priceStr + " BNB", "ok");
+    await loadMine();
+    await loadSell();
+  } catch (e) {
+    PZ.toast((e && (e.shortMessage || e.reason || e.message)) || "Listing failed", "err");
+    btn.disabled = false; btn.textContent = "List";
+  }
+}
+
+async function doCancel(id, btn) {
+  const sc = PZ.signerContract();
+  try {
+    btn.disabled = true; btn.textContent = "…";
+    const tx = await sc.cancel(id);
+    await tx.wait();
+    PZ.toast("Cancelled #" + id, "ok");
+    await loadMine();
+    await loadSell();
+  } catch (e) {
+    PZ.toast((e && (e.shortMessage || e.reason || e.message)) || "Cancel failed", "err");
+    btn.disabled = false; btn.textContent = "Cancel";
+  }
+}
+
+async function setApproval() {
+  const sc = PZ.signerContract();
+  try {
+    const tx = await sc.setApprovalForAll(PZ.CFG.CONTRACT, true);
+    await tx.wait();
+    PZ.toast("Approved", "ok");
+  } catch (e) {
+    PZ.toast((e && (e.shortMessage || e.reason || e.message)) || "Approval failed", "err");
+  }
+}
+
+/* ── Royalty & fees (V3 has no referral programme) ─────────────── */
+async function loadFee() {
+  const c = PZ.read();
+  if (!c) return;
+  try {
+    const [roy, mkt, un] = await Promise.all([
+      c.ROYALTY_BPS(), c.MARKET_FEE_BPS(), c.accruedFees()
+    ]);
+    el("kRoyalty").textContent = (Number(roy) / 100).toFixed(0) + "%";
+    el("kMktFee").textContent = (Number(mkt) / 100).toFixed(0) + "%";
+    el("kUnclaimed").textContent = PZ.bnb(un, 6) + " BNB";
+  } catch (e) {
+    PZ.toast("Failed to read royalties: " + ((e && e.shortMessage) || (e && e.message) || e), "err");
+  }
+}
+
+(async function init() {
+  /* A failed first boot must not abort init: the loaders report the state instead. */
+  try { await PZ.boot(); } catch (e) {}
+  try {
+    WALLET = await PZ.restore();
+    PZ.paintWallet();
+    PZ.hookWallet();
+    el("fAddr").innerHTML = PZ.deployed()
+      ? 'Contract: <a href="' + PZ.addrLink(PZ.CFG.CONTRACT) + '" target="_blank" rel="noopener">' + PZ.CFG.CONTRACT + '</a>'
+      : 'Contract: not configured';
+    await loadSell();
+  } catch (e) {
+    PZ.toast("Init failed: " + ((e && e.message) || e), "err");
+  }
+})();
+</script>
+</body>
+</html>

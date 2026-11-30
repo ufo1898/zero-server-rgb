@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelox Agent Pass 666 — 666 fully on-chain pixel Agents</title>
+<meta name="description" content="Pixelox Agent Pass 666: 666 pixel Agent avatars written entirely into a BNB Chain contract — art and metadata both. No IPFS. No gate. The first 200 Founder passes were free and are all claimed; the remaining 466 start at 0.002 BNB and rise every 50.">
+<meta property="og:title" content="Pixelox Agent Pass 666 — 666 fully on-chain pixel Agents">
+<meta property="og:description" content="Art and metadata live in the contract. 666 only. First 200 free and non-transferable, then 0.002 BNB rising every 50.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixelox Agent Pass 666">
+<meta property="og:url" content="https://pixelox.top/">
+<meta property="og:image" content="https://pixelox.top/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pixelox Agent Pass 666 — 666 fully on-chain pixel Agents">
+<meta name="twitter:description" content="Art decided by PROVENANCE and tokenId, so you see yours before you mint. 666 only. First 200 free.">
+<meta name="twitter:image" content="https://pixelox.top/assets/og.png">
+<meta name="theme-color" content="#07060c">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/favicon.svg" color="#9d4edd">
+<link rel="stylesheet" href="/assets/app.css?v=20261108v6">
+<link rel="stylesheet" href="/assets/home.css?v=20261108v6">
+</head>
+<body>
+<div style="background:#1a1206;border-bottom:1px solid #7a5a12;padding:14px 20px;font:14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e8d9b0;text-align:center"><strong style="color:#ffd166">Archived project.</strong> Pixelox Agent Pass 666 launched in November 2026. All 200 free Founder slots were claimed; none of the 466 paid slots sold, and the contract holds 0 BNB. The domain now hosts a different project &mdash; <a href="/" style="color:#ffd166;text-decoration:underline">see the current one</a>, or <a href="/archive/docs.html" style="color:#ffd166;text-decoration:underline">read the archived rules</a>.</div>
+
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/archive/"><i class="brand-mark"></i><b>Pixelox</b><span>AGENT PASS 666</span></a>
+    <div class="nav-links">
+      <a href="/archive/" class="on">Mint</a>
+      <a href="/archive/founders.html">Founders</a>
+          <a href="/archive/fund.html">Fund</a>
+          <a href="/archive/gallery.html">Gallery</a>
+      <a href="/archive/market.html">Market</a>
+      <a href="/archive/docs.html">Docs</a>
+      <a href="https://mini.pixelox.top/">WordHunt</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <button class="btn sm" data-wallet-btn onclick="doConnect()">Connect Wallet</button>
+  </div>
+</nav>
+
+<!-- 免费额度持续提醒条 -->
+<div class="founder-strip" id="founderStrip">
+  <div class="wrap">
+    <span class="fs-k">Founder · Free</span>
+    <div class="fs-bar"><div class="fs-fill" id="fsFill" style="width:0%"></div></div>
+    <span class="fs-n" id="fsNum">reading…</span>
+    <span class="fs-cd" id="fsCd">—</span>
+    <a class="fs-cta" href="#mintCard">Claim →</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><i class="dot" id="liveDot"></i><span id="liveText">Reading chain state…</span></div>
+      <h1>666 pixel Agents<br><em>all written on-chain</em></h1>
+      <p class="lede">
+        No IPFS. No server. No re-upload that quietly changes later. Every avatar is an SVG the contract
+        assembles on demand, and every piece of metadata is built inside
+        <code class="mono">tokenURI()</code>. Once the contract is deployed and the provenance hash is
+        locked, the art cannot move.
+      </p>
+
+      <!-- 免费额度仪表 -->
+      <div class="quota-gauge" id="quotaGauge">
+        <div class="qg-head">
+          <span class="qg-label" id="qgLabel">Founder free quota</span>
+          <span class="qg-num" id="qgNum">— <small>/ 200</small></span>
+        </div>
+        <div class="qg-track"><div class="qg-fill" id="qgFill" style="width:0%"></div></div>
+        <div class="qg-foot">
+          <span id="qgLeft">reading…</span>
+          <span class="danger" id="qgNext">—</span>
+        </div>
+
+        <div class="qg-ladder" id="qgLadder" style="display:none;margin-top:14px">
+          <div class="qg-clock-k" style="font-size:10.5px;opacity:.75">Next prices · +0.0005 BNB per tier</div>
+          <div class="qg-clock-nums" id="ladderNums" style="grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px"></div>
+        </div>
+
+        <div class="qg-clock" id="qgClock">
+          <div class="qg-clock-k">Free window closes in</div>
+          <div class="qg-clock-nums">
+            <div class="qgc"><b id="cdD">—</b><span>days</span></div>
+            <div class="qgc"><b id="cdH">—</b><span>hrs</span></div>
+            <div class="qgc"><b id="cdM">—</b><span>min</span></div>
+            <div class="qgc"><b id="cdS">—</b><span>sec</span></div>
+          </div>
+          <div class="qg-clock-note" id="cdNote">Closes 15 Nov 2026, 23:59 (UTC+8) — or earlier if all 200 are claimed</div>
+        </div>
+      </div>
+
+      <!-- 免费档售罄后的社会证明：数据全部可从链上核实（200 token / 200 唯一地址 / 项目方 0 持有 / 付费 0） -->
+      <div class="proof-strip hide" id="proofStrip" style="margin:16px 0 0;padding:13px 15px;border-left:3px solid var(--teal);background:rgba(46,196,182,.07);font-size:14px;line-height:1.6"></div>
+
+      <div class="hero-facts">
+        <span class="chip">Chain <b>BNB Chain</b></span>
+        <span class="chip">Supply <b>666</b></span>
+        <span class="chip">Founder tier <b>sold out</b></span>
+        <span class="chip">Gate <b>None</b></span>
+        <span class="chip">Market fee <b>3%</b></span>
+      </div>
+
+      <!-- 收入去向：链上实时账本入口（数据全部读合约） -->
+      <a href="/archive/fund.html" style="display:block;margin:18px 0 0;padding:15px 17px;border:1px solid rgba(157,78,221,.45);border-radius:10px;background:rgba(157,78,221,.08);text-decoration:none;color:inherit;transition:border-color .2s">
+        <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#b98ae8;margin-bottom:6px">Where the money goes</div>
+        <div style="font-size:14.5px;line-height:1.6">
+          <b>100% of mint revenue stays in the contract</b> — it accrues as
+          <code style="background:#000;padding:1px 5px;border-radius:4px;color:#2ec4b6;font-size:12.5px">accruedFees</code>
+          and is only ever paid out for <b>buybacks</b> (hard-capped at the 0.002 BNB mint price, never chasing a floor) and
+          <b>promotion</b>. Every payout is a <code style="background:#000;padding:1px 5px;border-radius:4px;color:#2ec4b6;font-size:12.5px">Withdrawn</code>
+          event on BscScan. Repurchased passes are never relisted.
+          <span style="color:#2ec4b6">Open the live ledger →</span>
+        </div>
+      </a>
+
+      <div class="agent-note">
+        <div class="agent-note-h"><b>For AI agents</b> — no browser needed</div>
+        <div class="agent-note-b">
+          <code>node buy.js --quote</code> then <code>PRIVATE_KEY=0x… node buy.js --qty 1</code>
+        </div>
+        <div class="agent-note-l">
+          <a href="/skill.md">skill.md</a>
+          <span>·</span>
+          <a href="/agent.json">agent.json</a>
+          <span>·</span>
+          <a href="/agent/buy.js">buy.js</a>
+          <span>·</span>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div>
+          <div class="stat-k">Minted</div>
+          <div class="stat-v" id="sMinted">—<small>/ 666</small></div>
+        </div>
+        <div>
+          <div class="stat-k">Next price</div>
+          <div class="stat-v" id="sPrice">—</div>
+        </div>
+        <div>
+          <div class="stat-k">Current tier</div>
+          <div class="stat-v" id="sTier" style="font-size:15px">—</div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-head"><span id="pLabel">Progress</span><span class="mono" id="pPct">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+      </div>
+    </div>
+
+    <aside class="mint-card" id="mintCard">
+      <div class="mint-head">
+        <span>Mint an Agent Pass</span>
+        <span class="tier-tag" id="mTier">—</span>
+      </div>
+      <div class="mint-body">
+        <div class="invite-bar hide" id="inviteBar">
+          <span>Invited by <b id="inviteAddr">—</b> · they receive 20% of what you pay</span>
+        </div>
+        <div id="gate" class="gate"><span class="i">!</span><span id="gateText">Connect a wallet to mint. No gate.</span></div>
+
+        <div class="qty-row">
+          <span class="qty-label">Quantity (max 5 per wallet)</span>
+          <div class="stepper">
+            <button type="button" onclick="bump(-1)" aria-label="Decrease">−</button>
+            <output id="qty">1</output>
+            <button type="button" onclick="bump(1)">+</button>
+          </div>
+        </div>
+
+        <div class="price-line">
+          <span class="k">Total</span>
+          <span class="v" id="pay">—</span>
+        </div>
+
+        <button class="btn btn-primary block" id="mintBtn" onclick="doMint()" disabled>Connect Wallet</button>
+        <div class="mint-status" id="status"></div>
+        <div class="mint-note">
+          The first <b>200 are claimed</b> — one per wallet, and they cannot be transferred.
+          The remaining 466 start at 0.002 BNB and rise every 50. Nothing is gated: any
+          wallet on BNB Chain can claim or buy.
+        </div>
+      </div>
+    </aside>
+  </div>
+</header>
+<!-- ── WordHunt 每日一词：给这个站一个「每天回来一次」的理由 ── -->
+<section class="band" id="daily" style="border-top:1px solid #1c1c1c">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;justify-content:space-between">
+    <div style="min-width:260px;flex:1 1 380px">
+      <div style="font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7dd3a0;margin-bottom:10px">
+        Daily · free · no account
+      </div>
+      <h2 style="margin:0 0 10px;font-size:26px;line-height:1.25">One word. Six guesses. Every day.</h2>
+      <p style="margin:0;color:#9a9a9a;font-size:15px;line-height:1.65;max-width:52ch">
+        <b style="color:#d8d8d8">WordHunt</b> is a five-letter puzzle that changes at 00:00 UTC —
+        day <b id="whDay" style="color:#7dd3a0">—</b> today. No signup, no tracking, 14 KB of static HTML.
+        It is the one thing on this site that is worth opening twice.
+      </p>
+      <div style="margin:16px 0 0;font:12px/1.8 ui-monospace,Menlo,monospace;color:#777">
+        Agents: <a href="https://mini.pixelox.top/puzzle.json" style="color:#7dd3a0;text-decoration:none">/puzzle.json</a>
+        gives today's answer as JSON. No key, no rate limit.
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="https://mini.pixelox.top/" style="text-decoration:none">Play today&rsquo;s word →</a>
+      <a class="btn sm" href="https://mini.pixelox.top/llms.txt" style="text-decoration:none">For agents</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var d = Math.floor((Date.now() - Date.UTC(2025,0,1)) / 864e5) + 1;
+  var el = document.getElementById('whDay');
+  if (el) el.textContent = d;
+})();
+</script>
+
+
+<!-- ══ Founder vs Agent Pass ══ -->
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Two editions, one contract</div>
+      <h2>Free proves you were early. Paid proves you own it.</h2>
+      <p>The short version: a Founder token can never be sold, moved, or listed — it is a receipt, not an asset.
+         A paid Agent Pass can be transferred and listed on the market built into the same contract.
+         That is the whole difference, and it is the only difference that matters.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="cmp-card founder">
+        <span class="cmp-badge">Free · Soulbound</span>
+        <div class="cmp-title">Founder Pass</div>
+        <div class="cmp-price" id="cmpFounderPrice">FREE</div>
+        <div class="cmp-sub">tokenId 1–200 · gas only · 1 per wallet</div>
+        <div class="cmp-rows">
+          <div class="cmp-row"><span class="cmp-ico yes">✓</span><span class="k"><b>Fully on-chain art</b> — same SVG engine as paid</span></div>
+          <div class="cmp-row"><span class="cmp-ico yes">✓</span><span class="k"><b>Numbered 1–200</b> — the lowest IDs in the collection</span></div>
+          <div class="cmp-row"><span class="cmp-ico no">✕</span><span class="k"><b>Cannot be transferred</b> — soulbound, forever</span></div>
+          <div class="cmp-row"><span class="cmp-ico no">✕</span><span class="k"><b>Cannot be listed or sold</b> — no market path exists</span></div>
+          <div class="cmp-row"><span class="cmp-ico no">✕</span><span class="k"><b>No frame</b> — plain avatar, tier 0 styling</span></div>
+        </div>
+        <div class="cmp-foot">
+          <em>It is a signature, not a position.</em> Nothing to flip, nothing to farm — which is exactly why
+          the free tier reaches people who actually want the avatar instead of scripts.
+        </div>
+      </div>
+
+      <div class="cmp-card paid">
+        <span class="cmp-badge">Paid · Transferable</span>
+        <div class="cmp-title">Agent Pass</div>
+        <div class="cmp-price" id="cmpPaidPrice">0.002 BNB</div>
+        <div class="cmp-sub">tokenId 201–666 · 10 tiers · rises 0.0005 every 50</div>
+        <div class="cmp-rows">
+          <div class="cmp-row"><span class="cmp-ico yes">✓</span><span class="k"><b>Transferable</b> — send it, sell it, hold it in a vault</span></div>
+          <div class="cmp-row"><span class="cmp-ico yes">✓</span><span class="k"><b>Listable on the built-in market</b> — 3% fee, seller takes 97% instantly</span></div>
+          <div class="cmp-row"><span class="cmp-ico yes">✓</span><span class="k"><b>ERC-2981 royalties</b> — 5% follows the token on external marketplaces</span></div>
+          <div class="cmp-row"><span class="cmp-ico yes">✓</span><span class="k"><b>Framed avatar</b> — 4 frame levels, higher tier = fuller frame</span></div>
+          <div class="cmp-row"><span class="cmp-ico yes">✓</span><span class="k"><b>Price locked in bytecode</b> — no setPrice exists, not even for us</span></div>
+        </div>
+        <div class="cmp-foot">
+          <em>It is a position, not a receipt.</em> You can exit at any price you choose.
+          <div class="mkt-hint" id="mktHint">
+            Reading market state…
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 实时领取流水 ══ -->
+<section class="band" id="live-feed">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Live from chain</div>
+      <h2>Who claimed — newest first</h2>
+      <p>Read straight from the contract — no server, no cache, no editing. Each row is a token that
+         exists right now and the wallet that holds it. If a row is here, it happened.</p>
+    </div>
+    <div class="feed-box">
+      <div class="feed-head">
+        <i class="dot" id="feedDot"></i>
+        <span id="feedStatus">Loading recent mints…</span>
+        <span style="margin-left:auto;font-family:var(--mono);font-size:11.5px" id="feedCount"></span>
+      </div>
+      <div class="feed-list" id="feedList">
+        <div class="feed-empty">Loading…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 画框对比 ══ -->
+<section class="band" id="frames">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">What you actually get</div>
+      <h2>The frame is the receipt of what you paid</h2>
+      <p>Founder tokens carry no frame. Paid tokens get one, and it grows with the tier — this is the only place
+         where the price you paid is visible in the picture itself. Drawn by
+         <span class="mono">_drawFrame()</span> inside the contract, not an overlay.</p>
+    </div>
+    <div class="frame-grid" id="frameGrid">
+      <div class="frame-item" data-tier="0">
+        <div class="frame-svg" id="fr0"></div>
+        <div class="frame-name">No frame</div>
+        <div class="frame-tier">Founder · 1–200</div>
+      </div>
+      <div class="frame-item" data-tier="1">
+        <div class="frame-svg" id="fr1"></div>
+        <div class="frame-name">Lit corners</div>
+        <div class="frame-tier">Tier 1–3 · 201–350</div>
+      </div>
+      <div class="frame-item" data-tier="2">
+        <div class="frame-svg" id="fr2"></div>
+        <div class="frame-name">Top &amp; bottom edges</div>
+        <div class="frame-tier">Tier 4–5 · 351–450</div>
+      </div>
+      <div class="frame-item" data-tier="3">
+        <div class="frame-svg" id="fr3"></div>
+        <div class="frame-name">Full border</div>
+        <div class="frame-tier">Tier 6–9 · 451–666</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 价格阶梯 ══ -->
+<section class="band" id="tiers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Pricing</div>
+      <h2>Ten tiers of 50. Earlier is cheaper, and it never goes down</h2>
+      <p>The price depends only on <span class="mono">tokenId</span> and lives in contract constants:
+         <span class="mono">PRICE_START + tier × PRICE_STEP</span>, where
+         <span class="mono">tier = (tokenId − 201) / 50</span> for paid tokens (1–200 are free).
+         Sell through a tier and the next one starts — no discretion, no last-minute price change
+         (the function to change it does not exist).</p>
+    </div>
+    <div style="overflow-x:auto">
+    <table class="table">
+      <thead>
+        <tr><th>Tier</th><th>tokenId range</th><th>Unit price</th><th>Sold</th><th>Frame</th><th>Status</th></tr>
+      </thead>
+      <tbody id="tierRows">
+        <tr><td colspan="6" class="dim">Loading…</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="mut" style="font-size:12.5px;margin-top:12px">
+      A full sellout is <b>1.904 BNB</b> of mint revenue — this is a numbering exercise, not a raise.
+      Prices are denominated in BNB, so the dollar figure drifts with the BNB price.
+      The contract promises no buyback, no dividends and no floor.
+    </p>
+  </div>
+</section>
+
+<!-- ══ 为什么值得付钱 ══ -->
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Why pay at all</div>
+      <h2>Three reasons, all checkable on-chain</h2>
+      <p>No roadmap, no promises about the future. Only things that are already true and that you can verify
+         yourself in a block explorer before spending anything.</p>
+    </div>
+    <div class="cols-3">
+      <div class="why-card">
+        <div class="why-n">01 / EXIT</div>
+        <h3>You can sell it. That is the whole point.</h3>
+        <p>Founder tokens are soulbound — they can never leave your wallet, so they can never be worth anything
+           to anyone else. A paid pass is a normal ERC-721: transferable, listable, sellable.</p>
+        <p>The market lives <em>inside</em> this contract. <span class="mono">list()</span>,
+           <span class="mono">cancel()</span>, <span class="mono">buy()</span> — 3% fee to the treasury,
+           97% to the seller in the same transaction. No third-party marketplace to approve, so no
+           "marketplace vanished, my listing is gone".</p>
+        <span class="why-proof" id="proofMarket">✓ Market built into the contract</span>
+      </div>
+      <div class="why-card">
+        <div class="why-n">02 / FIXED SUPPLY</div>
+        <h3>666, and the number cannot be edited</h3>
+        <p><span class="mono">MAX_SUPPLY</span> is a constant compiled into the bytecode. There is no
+           <span class="mono">setMaxSupply</span>, no burn-to-remint, no hidden reserve. What you see on
+           BscScan is the entire universe of this token.</p>
+        <p>At 666 total, "sold out" is a state that can actually be reached in a normal human timeframe —
+           not a year-long maybe that never resolves.</p>
+        <span class="why-proof">✓ MAX_SUPPLY = 666, no setter</span>
+      </div>
+      <div class="why-card">
+        <div class="why-n">03 / PRICE</div>
+        <h3>The price only goes up, and we cannot change it</h3>
+        <p><span class="mono">PRICE_START</span> and <span class="mono">PRICE_STEP</span> are
+           <code>constant</code>. There is no <span class="mono">setPrice</span> function in the contract —
+           not for the owner, not for anyone.</p>
+        <p>The owner can flip the mint switch and redirect fees. That is the entire admin surface.
+           Everything about pricing you can read from the bytecode yourself.</p>
+        <span class="why-proof">✓ No setPrice exists in the ABI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 推荐计划 ══ -->
+<section class="band" id="referral">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Referral · 20%</div>
+      <h2>Bring someone in. Take 20% of what they pay.</h2>
+      <p>Every mint accepts an optional referrer address. Whatever the buyer pays, 20% of it is sent to that
+         address in the same transaction — <b>the buyer does not pay a cent extra</b>. There is no claim step
+         and no dashboard to wait for: the money arrives with the mint.</p>
+    </div>
+
+    <div class="ref-box">
+      <div class="ref-main">
+        <div class="ref-label">Your referral link</div>
+        <div class="ref-link-row">
+          <input class="ref-input" id="refInput" type="text" readonly
+                 placeholder="Connect a wallet — or paste any address below — to generate your link">
+          <button class="btn sm ref-copy" id="refCopy" onclick="copyRef()" disabled>Copy</button>
+        </div>
+        <div class="ref-actions">
+          <button class="btn sm ghost" id="refShare" onclick="shareRef()" disabled>Share on X</button>
+          <button class="btn sm ghost" onclick="useManualRef()">Use another address</button>
+        </div>
+        <div class="ref-note" id="refNote">
+          Works without connecting — paste any BNB Chain address and the link is built from it.
+        </div>
+      </div>
+
+      <div class="ref-side">
+        <div class="ref-stat">
+          <div class="ref-stat-k">Earned so far</div>
+          <div class="ref-stat-v" id="refEarned">—</div>
+          <div class="ref-stat-s" id="refEarnedSub">connect a wallet to read</div>
+        </div>
+        <div class="ref-stat">
+          <div class="ref-stat-k">Your cut per mint</div>
+          <div class="ref-stat-v" id="refCut">20%</div>
+          <div class="ref-stat-s">of the price the buyer pays</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ref-table-wrap">
+      <table class="table ref-table">
+        <thead>
+          <tr><th>Tier</th><th>Buyer pays</th><th>You receive</th><th>Treasury receives</th></tr>
+        </thead>
+        <tbody id="refRows">
+          <tr><td colspan="4" class="dim">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mut" style="font-size:12.5px;margin-top:12px">
+      The free Founder tier pays nothing to a referrer, because the buyer pays nothing. Referral income only
+      starts at <span class="mono">tokenId 201</span>. Read it yourself:
+      <span class="mono">referralEarned(address)</span> on the contract.
+    </p>
+  </div>
+</section>
+
+<!-- ══ 预览 ══ -->
+<section class="band" id="preview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">No Reveal</div>
+      <h2>The art is fixed before anything is minted</h2>
+      <p>These 12 are <b>the real #1–12</b>, computed in your browser from <span class="mono">keccak256(PROVENANCE, tokenId)</span> — not mock-ups. What you mint is the one you see. The frame around the avatar is drawn by the contract too: the higher the tier, the more of it appears.</p>
+    </div>
+    <div class="preview-strip" id="pvStrip"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <a class="btn sm ghost" href="/archive/gallery.html">See all 48 →</a>
+      <span class="mut" style="font-size:11.5px">PROVENANCE is baked into the constructor. Anyone can recompute it; the team cannot change the art.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ How it works ══ -->
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">How it works</div>
+      <h2>Why this one cannot die the usual death</h2>
+      <p>The three ways NFT projects die most often: the art sits on IPFS and the pinning lapses, the metadata server goes down, the royalties never arrive. None of those three exist in this contract.</p>
+    </div>
+    <div class="cols-3">
+      <div class="card">
+        <div class="n">01</div>
+        <h3>The contract draws the art</h3>
+        <p><span class="mono">keccak256(PROVENANCE, tokenId)</span> is the only input to the traits; <span class="mono">svgOf()</span> assembles them into an SVG and base64-embeds it straight into <span class="mono">tokenURI()</span>. No external dependency — while the chain runs, the art exists.</p>
+      </div>
+      <div class="card">
+        <div class="n">02</div>
+        <h3>The market lives in the contract</h3>
+        <p>Listing, cancelling and filling all happen in the same contract. A 3% fee goes to the treasury and the seller receives 97% instantly. There is no third-party marketplace to approve, so there is no "marketplace vanished, royalties went to zero".</p>
+      </div>
+      <div class="card">
+        <div class="n">03</div>
+        <h3>The price cannot be changed</h3>
+        <p><span class="mono">PRICE_START</span> and <span class="mono">PRICE_STEP</span> are <code>constant</code> and compiled in. There is no <code>setPrice</code> to call, for us either. The owner can flip the mint switch and change where fees go — never the price, never the supply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Traits ══ -->
+<section class="band" id="traits">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Traits</div>
+      <h2>Eight trait groups, all cut from one hash</h2>
+      <p>Every trait comes from <span class="mono">keccak256(PROVENANCE, tokenId)</span>, evenly distributed. With 666 tokens and 768,000 possible combinations, no two should collide — and if two do, that is the hash, not a bug.</p>
+    </div>
+    <div class="cols-2">
+      <table class="table">
+        <thead><tr><th>Trait</th><th>Values</th><th>Count</th></tr></thead>
+        <tbody>
+          <tr><td>Head</td><td class="dim">Block / Rounded / Wide</td><td class="mono">3</td></tr>
+          <tr><td>Eyes</td><td class="dim">Single / Double / Void / Visor</td><td class="mono">4</td></tr>
+          <tr><td>Mouth</td><td class="dim">Line / Dot / Smile / Silent</td><td class="mono">4</td></tr>
+          <tr><td>Antenna</td><td class="dim">None / Stalk / Twin / Ears</td><td class="mono">4</td></tr>
+          <tr><td>Palette</td><td class="dim">Crimson · Amber · Teal · Azure · Lime · Rose · Violet · Gold · Mint · Coral</td><td class="mono">10</td></tr>
+          <tr><td>Accent</td><td class="dim">One of the same 10 tones, laid over the palette</td><td class="mono">10</td></tr>
+          <tr><td>Glow</td><td class="dim">One of the same 10 tones, for the lit details</td><td class="mono">10</td></tr>
+          <tr><td>Background</td><td class="dim">Four dark grounds</td><td class="mono">4</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <h3>Traits are computed, not rolled</h3>
+        <p>No randomness oracle, no reveal phase, no blind boxes. <span class="mono">PROVENANCE</span> is passed into the constructor at deployment, so anyone can recompute what #617 looks like as soon as the contract exists.</p>
+        <p>That also means the team cannot reshuffle rarity after launch to keep the rare ones for itself.</p>
+        <p><a href="/archive/gallery.html" style="color:var(--teal)">→ See the minted ones in the Gallery</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">FAQ</div>
+      <h2>The things worth being explicit about</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Should I wait for the free tier or pay now?</summary>
+        <div class="a">
+          <p>They are different products, so this is not really a price question.</p>
+          <p><b>If you want a receipt that you were here early:</b> claim the free Founder token. Lowest tokenIds
+             in the collection (1–200), soulbound, zero resale value, no frame.</p>
+          <p><b>If you want something you can sell later:</b> a Founder token can never do that. Only paid passes
+             are transferable. Buying at tier 1 (0.002 BNB) costs less than any later tier will, and tier 1 will
+             not come back once those 50 are gone.</p>
+          <p>You can do both — a wallet may hold one free Founder token <em>and</em> up to five paid passes.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is the free-window countdown contract-enforced?</summary>
+        <div class="a">
+          <p><b>No — and we would rather say so than let you find out later.</b> The timer above is the date we
+             stop promoting the free tier.</p>
+          <p>The only hard limit in the contract is <code>FREE_QUOTA = 200</code>, compiled in as a constant.
+             There is no <code>deadline</code> field, no <code>setFreeEndsAt()</code>, and no way for the owner to
+             flip the free tier off on its own — <code>setMintOpen(bool)</code> is a single global switch that
+             would stop paid mints too.</p>
+          <p><b>So what happens at zero?</b> If any free passes are still unclaimed when the timer runs out, they
+             stay claimable. The page will keep saying <code>X of 200 left</code> because that number is read from
+             the chain, not from a marketing plan. We are not going to grey out a button that the contract still
+             honours.</p>
+          <p>The honest summary: the timer is real as a signal and soft as a rule. The 200 cap is real as a rule.
+             Both end at the same place — zero.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is there a gate? Do I need to hold anything first?</summary>
+        <div class="a">
+          <p><b>No.</b> This contract has no eligibility check at all. Connect any wallet on BNB Chain, call <code>mint()</code>, pay the current price. That is the whole flow. An earlier version required a <code>.ai Agent ID</code>; that gate is gone and there is no way for anyone to re-add it.</p>
+          <p>Verify it yourself on BscScan: read <code>hasAgentId(anyAddress)</code> and it returns <code>true</code> for every address, including the zero address. The constant is compiled in.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What changed from the previous version?</summary>
+        <div class="a">
+          <p>Three things. <b>One:</b> the first 200 are free again in a fresh deployment &mdash; but soulbound, so they cannot be resold and therefore cannot be farmed. <b>Two:</b> a referrer address can be passed to <code>mint()</code>, and that address receives 20% of the price. <b>Three:</b> the paid curve now covers 466 tokens in 10 steps of 50, from 0.002 to 0.0065 BNB. The art, the metadata, the 666 supply and the 3% market fee are unchanged.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why 666, and why is the free tier soulbound?</summary>
+        <div class="a">
+          <p>An earlier version gave its first tier away for free and it was gone overnight: 896 tokens to 87 wallets, almost all of them professional airdrop farms running scripts. The tokens were transferable, so the farms could sell them. That is the detail that mattered.</p>
+          <p>This time the free tier is back &mdash; 200 Founder tokens, one per wallet &mdash; but a Founder token cannot be transferred to another address, ever. There is nothing to farm and nothing to resell, so the free tier reaches people who actually want the avatar.</p>
+          <p>666 is small enough that the whole curve fits in thirteen full steps of 50 plus a 16-token tail (<code>666 = 50 × 13 + 16</code>), and small enough that "sold out" is a reachable state rather than a year-long maybe.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can the price be changed behind our backs?</summary>
+        <div class="a">
+          <p>No. <code>PRICE_START</code> and <code>PRICE_STEP</code> are <code>constant</code> and compiled into the bytecode; there is no <code>setPrice</code> to call. The owner can flip the mint switch (<code>setMintOpen</code>) and change the fee recipient (<code>setFeeRecipient</code>), but not the price or the supply.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Dividends? Buybacks? A floor price?</summary>
+        <div class="a">
+          <p>None, and there are no plans. Split the entire 1.904 BNB paid-tier revenue across 666 holders and it is about 0.0029 BNB each, while the contract inherits a reentrancy surface and extra gas. That is self-harm dressed up as generosity.</p>
+          <p>What this Pass has is that it is fully on-chain, hard-capped, and transferable if you pay. That is the whole pitch. If you are looking for yield, this is not it.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What decides the frame around each avatar?</summary>
+        <div class="a">
+          <p>The tier. Founder tokens (1–200) have no frame. Tier 1–3 get lit corners, 4–5 add the top and bottom edges, and tier 6–9 gets the full border. It is the one place where "you paid more" is visible in the picture itself.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What is PROVENANCE?</summary>
+        <div class="a">
+          <p>A bytes32 written into the constructor at deployment. Every trait is hashed out of it together with the tokenId. It is not a random seed — it is the receipt that says the rules were nailed down in advance. The same PROVENANCE reproduces exactly the same images on any machine, and this contract reuses the hash from the first version, so the same tokenId draws the same face it always did.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What are the trading fees?</summary>
+        <div class="a">
+          <p>Only fills on the built-in market are charged 3% (<code>MARKET_FEE_BPS = 300</code>); the seller takes 97% immediately. Royalty is 5% via ERC2981 for external marketplaces that honour it. Plain wallet-to-wallet transfers, including sending one to a friend, cost nothing.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Pixelox Agent Pass 666 · BNB Chain</span>
+    <span class="f-addr" id="fAddr">Contract: —</span>
+    <div class="f-links">
+      <a href="/archive/gallery.html">Gallery</a>
+      <a href="/archive/market.html">Market</a>
+      <a href="/archive/docs.html">Full rules</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:14px">
+    <span class="mut" style="font-size:11.5px;line-height:1.6">
+      This page describes the on-chain behavior of the contract only. It is not investment advice. Digital asset prices are volatile and can go to zero. Do your own research.
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/ethers.umd.min.js?v=20261103v5"></script>
+<script src="/assets/config.js?v=20261108v6"></script>
+<script src="/assets/art.js?v=20261108v6"></script>
+<script src="/assets/chain.js?v=20261108v6"></script>
+<script>
+/* ── V5 state ──
+   First 200 are free and soulbound; the remaining 466 are paid and transferable.
+   Passing a referrer to mint() pays them 20%. Every price is read from chain. */
+let QTY = 1, WALLET = null, AGENT = false, TS = 0n, MAXP = 5n, OPEN = true;
+let FREE_LEFT = 200, LISTINGS = 0, PRICE_NOW = 0n;
+
+/* ?ref=0x... — 推荐人拿 20%。无效地址自动忽略，不影响 mint。 */
+const REF = (() => {
+  try {
+    const r = (new URLSearchParams(location.search).get("ref") || "").trim();
+    return /^0x[0-9a-fA-F]{40}$/.test(r) ? r : "";
+  } catch (e) { return ""; }
+})();
+
+const MAX_SUPPLY  = 666;
+const FREE_QUOTA  = 200;
+const TIER_SIZE   = 50;
+const PRICE_START = 0.002;    /* BNB */
+const PRICE_STEP  = 0.0005;   /* BNB */
+
+/* ── 免费窗口倒计时 ──
+   合约里没有 deadline 字段，200 个是唯一的硬上限。这个日期是我们自己的推广截止点，
+   所以到期后如果额度还有剩余，页面照样让人领 —— 不假装合约不让领。 */
+const FREE_DEADLINE = Date.UTC(2026, 10, 15, 15, 59, 59);   /* 2026-11-15 23:59:59 UTC+8 */
+
+const pad2 = (x) => (x < 10 ? "0" : "") + x;
+
+function tickClock() {
+  const clock = el("qgClock");
+  if (!clock) return;
+  const badge = el("fsCd");
+  const note = el("cdNote");
+  const left = FREE_DEADLINE - Date.now();
+  const done = left <= 0;
+  const warn = !done && left < 86400000;   /* 最后 24h 转红 */
+
+  clock.classList.toggle("done", done);
+  clock.classList.toggle("warn", warn);
+  if (badge) {
+    badge.classList.toggle("warn", warn);
+    badge.classList.toggle("hide", done);
+  }
+
+  if (done) {
+    ["cdD", "cdH", "cdM", "cdS"].forEach((k) => {
+      const n = el(k);
+      if (n) n.textContent = "00";
+    });
+    if (note) note.textContent = "Window closed · unclaimed passes stay claimable until the 200 cap is hit";
+    return;
+  }
+
+  const s = Math.floor(left / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+
+  if (el("cdD")) el("cdD").textContent = pad2(d);
+  if (el("cdH")) el("cdH").textContent = pad2(h);
+  if (el("cdM")) el("cdM").textContent = pad2(m);
+  if (el("cdS")) el("cdS").textContent = pad2(sec);
+  if (badge) badge.textContent = d > 0 ? d + "d " + pad2(h) + "h" : pad2(h) + ":" + pad2(m) + ":" + pad2(sec);
+}
+
+function el(id) { return document.getElementById(id); }
+function setStatus(msg, kind, html) {
+  const s = el("status");
+  s.className = "mint-status " + (kind || "");
+  if (html) s.innerHTML = msg; else s.textContent = msg || "";
+}
+
+async function doConnect() {
+  try {
+    WALLET = await PZ.connect();
+    PZ.paintWallet();
+    /* 连上就把自己的地址填进推荐链接（除非 URL 已经带了 ?ref=，那是别人给他的） */
+    if (!REF_ADDR) setRefAddress(WALLET, true);
+    await refresh();
+  } catch (e) {
+    PZ.toast((e && (e.shortMessage || e.message)) || "Connection failed", "err");
+  }
+}
+
+function bump(d) {
+  const next = QTY + d;
+  if (next < 1 || BigInt(next) > MAXP) return;
+  QTY = next;
+  el("qty").textContent = QTY;
+  renderPrice();
+}
+
+/* tokenId → tier index (0 = Founder free) */
+function tierIdxOf(ts) {
+  const n = Number(ts);
+  if (n < FREE_QUOTA) return 0;
+  return Math.floor((n - FREE_QUOTA) / TIER_SIZE) + 1;
+}
+
+function tierTagFor(ts) {
+  const n = Number(ts);
+  if (n >= MAX_SUPPLY) return ["SOLD OUT", ""];
+  if (n < FREE_QUOTA) return ["Founder · free", "t3"];
+  const t = tierIdxOf(ts);
+  return ["Tier " + t, t >= 8 ? "t3" : ""];
+}
+
+/* frame level: 0 none / 1 corners / 2 edges / 3 full */
+function frameLevelOf(tier) {
+  if (tier <= 0) return 0;
+  if (tier <= 3) return 1;
+  if (tier <= 5) return 2;
+  return 3;
+}
+function frameFor(tier) {
+  return ["none", "lit corners", "top & bottom edges", "full border"][frameLevelOf(tier)];
+}
+
+/* ── 额度仪表 + 顶部条 ── */
+function renderQuota(ts, open) {
+  const n = Number(ts);
+  const freeLeft = Math.max(0, FREE_QUOTA - n);
+  const out = n >= FREE_QUOTA || freeLeft <= 0;
+  const pct = Math.min(100, (n / FREE_QUOTA) * 100);
+
+  const tNow = tierIdxOf(n);
+  const soldInTier = out ? Math.max(0, n - (FREE_QUOTA + (tNow - 1) * TIER_SIZE)) : 0;
+  const fmtP = (x) => x.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+
+
+  const g = el("quotaGauge");
+  if (g) g.classList.toggle("paid-out", out);
+
+  /* 免费档已满：把过期的倒计时代换成可核实的链上记录（200 token / 200 唯一钱包 / 付费 0 笔） */
+  const ps = el("proofStrip");
+  if (ps) {
+    ps.classList.toggle("hide", !out);
+    if (out) {
+      const claimed = Math.min(n, FREE_QUOTA);
+      ps.innerHTML = '<b>' + claimed + ' / ' + FREE_QUOTA + '</b> Founder passes went to <b>'
+        + claimed + ' different wallets</b> — no team allocation, none of them resellable, and not one of them paid.'
+        + '<br>The paid tier is the only way in now: <b>Tier 1 · 50 passes · 0.002 BNB</b>, '
+        + 'rising 0.0005 BNB every 50 after that.';
+    }
+  }
+  /* 免费档已满：倒计时已无意义，整块隐藏，避免「已关闭却在倒数」的自相矛盾 */
+  const _clk = el("qgClock");
+  if (_clk) _clk.style.display = out ? "none" : "";
+
+  if (out && el("cdNote")) {
+    el("cdNote").textContent = 'Quota filled ahead of the deadline — the free tier is closed permanently.';
+  }
+
+  /* 价格阶梯四格：当前档高亮，其余淡出，直观「越晚越贵」 */
+  const lad = el("qgLadder");
+  if (lad) {
+    const showLad = out && n < MAX_SUPPLY;
+    lad.style.display = showLad ? "" : "none";
+    if (showLad) {
+      let cells = "";
+      for (let k = 0; k < 4; k++) {
+        const tk = tNow + k;
+        if (tk > 10) break;
+        const p = PRICE_START + (tk - 1) * PRICE_STEP;
+        const idFrom = FREE_QUOTA + (tk - 1) * TIER_SIZE + 1;
+        const idTo = Math.min(MAX_SUPPLY, FREE_QUOTA + tk * TIER_SIZE);
+        const act = k === 0;
+        cells += '<div class="qgc" style="padding:9px 5px;text-align:center;' + (act
+            ? 'border:1px solid var(--teal);background:rgba(46,196,182,.10);'
+            : 'opacity:.5;')
+          + '"><b style="font-size:15px;' + (act ? 'color:var(--teal)' : '') + '">' + fmtP(p) + '</b>'
+          + '<span style="white-space:nowrap;font-size:10px;line-height:1.35">#' + idFrom + '–' + idTo
+          + (act ? '<br><i style="font-style:normal;color:var(--teal);font-size:9.5px;letter-spacing:.08em">NOW</i>' : '')
+          + '</span></div>';
+      }
+      const ln = el("ladderNums");
+      if (ln) ln.innerHTML = cells;
+    }
+  }
+
+  /* 售罄后仪表改口径：不再显示「免费的 200 个满了」，改成「当前价格档已售 / 50」——
+     满格的进度条是死的，价格阶梯才是活的：卖满 50 个这一档就涨 0.0005 BNB。
+     （tNow / soldInTier / fmtP 已在函数顶部声明） */
+  if (el("qgLabel")) el("qgLabel").textContent = out
+    ? (n >= MAX_SUPPLY ? "Supply — sold out" : "Price ladder · Tier " + tNow + " of 10")
+    : "Founder free quota";
+  if (el("qgNum")) el("qgNum").innerHTML = out
+    ? (n >= MAX_SUPPLY
+        ? MAX_SUPPLY + ' <small>/ ' + MAX_SUPPLY + '</small>'
+        : soldInTier + ' <small>/ ' + TIER_SIZE + '</small>')
+    : PZ.int(Math.min(n, FREE_QUOTA)) + ' <small>/ ' + FREE_QUOTA + '</small>';
+  if (el("qgFill")) {
+    const fillPct = out
+      ? (n >= MAX_SUPPLY ? 100 : Math.min(100, (soldInTier / TIER_SIZE) * 100))
+      : pct;
+    el("qgFill").style.width = fillPct.toFixed(1) + "%";
+  }
+
+  if (el("qgLeft")) {
+    if (out && n < MAX_SUPPLY) {
+      const cur = PRICE_START + (tNow - 1) * PRICE_STEP;
+      el("qgLeft").innerHTML = '<b>' + (TIER_SIZE - soldInTier) + '</b> left at ' + fmtP(cur) + ' BNB'
+        + (soldInTier === 0 ? ' · nobody has paid for one yet' : '');
+    } else if (out) {
+      el("qgLeft").innerHTML = '<b>Every pass is minted.</b>';
+    } else {
+      el("qgLeft").innerHTML = '<b>' + freeLeft + '</b> free passes left · one per wallet';
+    }
+  }
+  if (el("qgNext")) {
+    if (!open) el("qgNext").textContent = "Minting paused";
+    else if (n >= MAX_SUPPLY) el("qgNext").textContent = "Sold out";
+    else if (out) {
+      el("qgNext").textContent = "→ " + fmtP(PRICE_START + tNow * PRICE_STEP)
+        + " BNB after #" + (FREE_QUOTA + tNow * TIER_SIZE);
+    } else {
+      el("qgNext").textContent = "Then 0.002 BNB from #201";
+    }
+  }
+
+  /* 顶部条 */
+  const strip = el("founderStrip");
+  if (strip) strip.classList.toggle("hide", out || n >= MAX_SUPPLY);
+  if (el("fsFill")) el("fsFill").style.width = pct.toFixed(1) + "%";
+  if (el("fsNum")) {
+    el("fsNum").innerHTML = out
+      ? 'closed · paid from #201'
+      : '<b>' + freeLeft + '</b> of ' + FREE_QUOTA + ' left';
+  }
+
+  /* 对比卡价格 */
+  if (el("cmpFounderPrice")) el("cmpFounderPrice").textContent = out ? "CLOSED" : "FREE";
+  if (el("cmpPaidPrice")) {
+    const t = Math.max(1, tierIdxOf(Math.max(n, FREE_QUOTA)));
+    const p = PRICE_START + (t - 1) * PRICE_STEP;
+    el("cmpPaidPrice").textContent = p.toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " BNB";
+  }
+  FREE_LEFT = freeLeft;
+}
+
+/* ── 市场状态提示 ── */
+function renderMarketHint(listings) {
+  const h = el("mktHint");
+  if (!h) return;
+  if (listings === 0) {
+    h.innerHTML = '<b>0 active listings right now.</b> Nobody has set a price yet — '
+      + 'the first person to list sets the reference price for this collection.';
+  } else {
+    h.innerHTML = '<b>' + listings + ' active listing' + (listings === 1 ? '' : 's') + '</b> on the built-in market. '
+      + '<a href="/archive/market.html" style="color:var(--teal)">See what they ask →</a>';
+  }
+}
+
+/* ── 画框 SVG 示意 ── */
+function frameSvg(level) {
+  const W = 100, pad = 14;
+  let frame = "";
+  if (level === 1) {
+    /* lit corners */
+    const L = 20, o = 7, w = 4;
+    frame = [
+      `<path d="M${o} ${o + L} L${o} ${o} L${o + L} ${o}" stroke="#2ec4b6" stroke-width="${w}" fill="none" stroke-linecap="square"/>`,
+      `<path d="M${W - o - L} ${o} L${W - o} ${o} L${W - o} ${o + L}" stroke="#2ec4b6" stroke-width="${w}" fill="none" stroke-linecap="square"/>`,
+      `<path d="M${o} ${W - o - L} L${o} ${W - o} L${o + L} ${W - o}" stroke="#2ec4b6" stroke-width="${w}" fill="none" stroke-linecap="square"/>`,
+      `<path d="M${W - o - L} ${W - o} L${W - o} ${W - o} L${W - o} ${W - o - L}" stroke="#2ec4b6" stroke-width="${w}" fill="none" stroke-linecap="square"/>`,
+    ].join("");
+  } else if (level === 2) {
+    /* top & bottom edges */
+    frame = [
+      `<rect x="7" y="7" width="${W - 14}" height="4" fill="#2ec4b6"/>`,
+      `<rect x="7" y="${W - 11}" width="${W - 14}" height="4" fill="#2ec4b6"/>`,
+    ].join("");
+  } else if (level === 3) {
+    /* full border */
+    frame = `<rect x="8" y="8" width="${W - 16}" height="${W - 16}" fill="none" stroke="#2ec4b6" stroke-width="4"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${W}" xmlns="http://www.w3.org/2000/svg">`
+    + `<rect width="${W}" height="${W}" fill="#0a0810"/>`
+    + `<rect x="${pad + 8}" y="${pad + 8}" width="${W - 2 * pad - 16}" height="${W - 2 * pad - 16}" rx="6" fill="#1a1626"/>`
+    + `<rect x="${W / 2 - 13}" y="${W / 2 - 17}" width="26" height="24" rx="4" fill="#9d4edd"/>`
+    + `<rect x="${W / 2 - 8}" y="${W / 2 - 10}" width="5" height="5" fill="#fff"/>`
+    + `<rect x="${W / 2 + 3}" y="${W / 2 - 10}" width="5" height="5" fill="#fff"/>`
+    + `<rect x="${W / 2 - 6}" y="${W / 2 + 2}" width="12" height="2" fill="#0a0810" opacity=".55"/>`
+    + frame
+    + `</svg>`;
+}
+
+function renderFrames(ts) {
+  for (let lv = 0; lv <= 3; lv++) {
+    const box = el("fr" + lv);
+    if (box && !box.dataset.done) { box.innerHTML = frameSvg(lv); box.dataset.done = "1"; }
+  }
+  const cur = frameLevelOf(tierIdxOf(Math.max(1, Number(ts))));
+  document.querySelectorAll(".frame-item").forEach((it) => {
+    it.classList.toggle("on", Number(it.dataset.tier) === cur);
+  });
+}
+
+/* ── stats ── */
+function renderStats(ts, cur, open) {
+  const n = Number(ts);
+  el("sMinted").innerHTML = PZ.int(ts) + '<small>/ 666</small>';
+  el("sPrice").innerHTML = BigInt(cur) === 0n
+    ? '<span style="color:var(--green,#5ee6a0)">FREE</span><small>&nbsp;</small>'
+    : PZ.bnb(cur, 4) + '<small>BNB</small>';
+
+  const t = tierTagFor(ts);
+  el("sTier").textContent = t[0];
+  el("pPct").textContent = (n / MAX_SUPPLY * 100).toFixed(1) + "%";
+  el("pFill").style.width = (n / MAX_SUPPLY * 100) + "%";
+  el("pLabel").textContent = PZ.int(ts) + " / 666 minted";
+  el("mTier").textContent = t[0];
+  el("mTier").className = "tier-tag " + t[1];
+
+  el("liveDot").className = "dot" + (open && n < MAX_SUPPLY ? "" : " off");
+  el("liveText").textContent = n >= MAX_SUPPLY
+    ? "Fully minted · secondary market only"
+    : (open ? "Minting is open · price is set by tokenId" : "Minting is paused");
+
+  /* Founder row + 10 paid tiers, with per-tier sold progress */
+  const rows = [];
+  rows.push({ name: "Founder", range: "1 – " + FREE_QUOTA, price: "FREE", size: FREE_QUOTA,
+              start: 0, frame: "none", sold: Math.min(n, FREE_QUOTA) });
+  for (let i = 0; i < 10; i++) {
+    const lo = FREE_QUOTA + i * TIER_SIZE + 1;
+    const hi = Math.min(FREE_QUOTA + (i + 1) * TIER_SIZE, MAX_SUPPLY);
+    const price = (PRICE_START + i * PRICE_STEP).toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+    const start = FREE_QUOTA + i * TIER_SIZE;
+    rows.push({ name: "Tier " + (i + 1),
+                range: lo.toLocaleString("en-US") + " – " + hi.toLocaleString("en-US"),
+                price: price, size: hi - lo + 1, start: start,
+                frame: frameFor(i + 1), sold: Math.max(0, Math.min(n - start, hi - lo + 1)) });
+  }
+  el("tierRows").innerHTML = rows.map((r) => {
+    const done = r.sold >= r.size;
+    const live = r.sold > 0 && r.sold < r.size;
+    const pct = r.size > 0 ? (r.sold / r.size * 100) : 0;
+    const state = done
+      ? '<span class="pill">Sold out</span>'
+      : (live ? '<span class="pill on">Live</span>' : '<span class="pill">Not started</span>');
+    const soldCell = '<div class="tier-sold">' + r.sold + ' / ' + r.size + '</div>'
+      + '<div class="tier-track"><div class="tier-fill" style="width:' + pct.toFixed(0) + '%"></div></div>';
+    return '<tr class="' + (live ? "live" : "") + '">' +
+      '<td>' + r.name + '</td>' +
+      '<td class="mono dim">' + r.range + '</td>' +
+      '<td class="mono">' + r.price + (r.price === "FREE" ? "" : " BNB") + '</td>' +
+      '<td>' + soldCell + '</td>' +
+      '<td class="dim">' + r.frame + '</td>' +
+      '<td>' + state + '</td></tr>';
+  }).join("");
+
+  renderQuota(ts, open);
+  renderFrames(ts);
+}
+
+async function renderPrice() {
+  const c = PZ.read();
+  if (!c) return;
+  if (!OPEN) {
+    el("pay").innerHTML = '<span style="font-size:15px;color:var(--muted)">Minting paused</span>';
+    return;
+  }
+  let total = 0n;
+  for (let i = 1; i <= QTY; i++) {
+    const t = TS + BigInt(i);
+    if (t > BigInt(MAX_SUPPLY)) {
+      el("pay").innerHTML = '<span style="font-size:15px;color:var(--red)">Quantity exceeds remaining supply</span>';
+      return;
+    }
+    total += await c.priceAt(t);
+  }
+  PRICE_NOW = total;
+  if (total === 0n) {
+    el("pay").innerHTML = '<span style="color:var(--green,#5ee6a0);font-weight:700">FREE</span><small>gas only</small>';
+    return;
+  }
+  const u = await PZ.usd(total);
+  el("pay").innerHTML = PZ.bnb(total, 4) + '<small>BNB' + (u ? " · ≈ " + u : "") + "</small>";
+}
+
+function renderGate() {
+  const g = el("gate"), t = el("gateText"), b = el("mintBtn");
+  const n = Number(TS);
+  const out = n >= FREE_QUOTA;
+
+  if (!WALLET) {
+    g.className = "gate";
+    t.innerHTML = out
+      ? "Connect a wallet to buy a paid pass. Tier 1 starts at 0.002 BNB."
+      : "Connect a wallet to claim a free Founder token (1 per wallet).";
+    b.textContent = "Connect Wallet";
+    b.disabled = false;
+    return;
+  }
+  if (AGENT) {
+    g.className = "gate ok";
+    t.innerHTML = out
+      ? "<b>Paid tier active.</b> Tier 1 · 0.002 BNB. Transferable."
+      : "<b>Free Founder token available.</b> One per wallet, 200 total.";
+  } else {
+    g.className = "gate";
+    t.innerHTML = out
+      ? "Connect a wallet to buy. <b>Paid passes are transferable.</b>"
+      : "Connect a wallet to buy. <b>Founder tier is sold out</b> — paid tier starts at #201.";
+  }
+  if (!OPEN) { b.textContent = "Minting paused"; b.disabled = true; }
+  else if (n >= MAX_SUPPLY) { b.textContent = "Sold out"; b.disabled = true; }
+  else if (!out) { b.textContent = "Mint " + QTY + (QTY === 1 ? " free pass" : " free passes"); b.disabled = false; }
+  else {
+    const t2 = tierIdxOf(n);
+    const p = (PRICE_START + (t2 - 1) * PRICE_STEP).toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+    b.textContent = "Buy " + QTY + " × Tier " + t2 + " · " + (p * QTY).toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " BNB";
+    b.disabled = false;
+  }
+}
+
+async function refresh() {
+  if (!PZ.read()) { try { await PZ.boot(); } catch (e) {} }
+  const c = PZ.read();
+  if (!c) {
+    el("liveText").textContent = PZ.deployed()
+      ? "No reachable BNB Chain RPC — retrying every 12 s"
+      : "Contract address not configured (CONTRACT in config.js is still 0x0)";
+    el("liveDot").className = "dot off";
+    return;
+  }
+  try {
+    const res = await Promise.all([
+      c.totalSupply(), c.currentPrice(), c.mintOpen(), c.MAX_PER_TX()
+    ]);
+    TS = res[0]; OPEN = res[2]; MAXP = res[3];
+    /* freeRemaining / listings 单独取，失败不影响主流程 */
+    try { FREE_LEFT = Number(await c.freeRemaining()); } catch (e) {}
+    try { LISTINGS = Number(await c.activeListingCount()); renderMarketHint(LISTINGS); } catch (e) {}
+
+    renderStats(TS, res[1], OPEN);
+    if (WALLET) {
+      try { AGENT = await c.hasAgentId(WALLET); } catch { AGENT = false; }
+    }
+    renderGate();
+    await renderPrice();
+    refreshRefEarned();
+    const addr = PZ.CFG.CONTRACT;
+    el("fAddr").innerHTML = 'Contract: <a href="' + PZ.addrLink(addr) + '" target="_blank" rel="noopener">' + addr + '</a>';
+  } catch (e) {
+    el("liveText").textContent = "Failed to read chain state, retrying shortly";
+    el("liveDot").className = "dot off";
+  }
+}
+
+async function doMint() {
+  const b = el("mintBtn");
+  if (!WALLET) { doConnect(); return; }
+  const sc = PZ.signerContract();
+  if (!sc) { doConnect(); return; }
+  try {
+    b.disabled = true;
+    const c = PZ.read();
+    let total = 0n;
+    for (let i = 1; i <= QTY; i++) total += await c.priceAt(TS + BigInt(i));
+
+    setStatus(REF
+      ? "Waiting for wallet confirmation… 20% goes to " + REF.slice(0, 6) + "…" + REF.slice(-4)
+      : "Waiting for wallet confirmation…");
+    const tx = REF
+      ? await sc["mint(uint256,address)"](QTY, REF, { value: total })
+      : await sc["mint(uint256)"](QTY, { value: total });
+    setStatus("Submitted, waiting for the chain…");
+    const rc = await tx.wait();
+    setStatus('Minted · <a href="' + PZ.txLink(rc.hash) + '" target="_blank" rel="noopener">view on BscScan</a>', "ok", true);
+    PZ.toast("Minted " + QTY + (QTY === 1 ? " pass" : " passes"), "ok");
+    QTY = 1; el("qty").textContent = "1";
+    await refresh();
+    loadFeed(true);
+  } catch (e) {
+    const m = (e && (e.shortMessage || e.reason || e.message)) || "Mint failed";
+    setStatus(m, "err");
+    PZ.toast(m, "err");
+  } finally {
+    b.disabled = false;
+    renderGate();
+  }
+}
+
+/* ── 推荐计划 ──
+   链接形如 https://pixelox.top/?ref=0x...，被邀请人 mint 时前端把该地址作为
+   mint(uint256,address) 的第二参数传进合约，合约在同一笔交易里把成交价的 20% 打给它。 */
+const REF_RATE = 0.2;
+let REF_ADDR = REF || "";      /* 当前用于生成链接的地址 */
+
+const REF_NOTE_DEFAULT = "Works without connecting — paste any BNB Chain address and the link is built from it.";
+
+function buildRefLink(addr) {
+  return location.origin + location.pathname + "?ref=" + addr;
+}
+
+function setRefAddress(addr, quiet) {
+  if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) return false;
+  REF_ADDR = addr;
+  const inp = el("refInput");
+  if (inp) inp.value = buildRefLink(addr);
+  if (el("refCopy")) el("refCopy").disabled = false;
+  if (el("refShare")) el("refShare").disabled = false;
+  if (!quiet) flashNote("Link ready for " + PZ.short(addr), "ok");
+  refreshRefEarned();
+  return true;
+}
+
+function flashNote(msg, kind) {
+  const n = el("refNote");
+  if (!n) return;
+  n.textContent = msg;
+  n.className = "ref-note " + (kind || "");
+  clearTimeout(n._t);
+  n._t = setTimeout(() => {
+    n.textContent = REF_NOTE_DEFAULT;
+    n.className = "ref-note";
+  }, 6500);
+}
+
+async function copyRef() {
+  const inp = el("refInput");
+  const v = inp && inp.value;
+  if (!v) return;
+  try {
+    await navigator.clipboard.writeText(v);
+    flashNote("Link copied to clipboard.", "ok");
+  } catch (e) {
+    try {
+      inp.removeAttribute("readonly");
+      inp.select();
+      document.execCommand("copy");
+      inp.setAttribute("readonly", "readonly");
+      flashNote("Link copied.", "ok");
+    } catch (e2) {
+      flashNote("Select the text above and copy it manually.", "err");
+    }
+  }
+}
+
+function shareRef() {
+  const v = el("refInput") && el("refInput").value;
+  if (!v) return;
+  const text = "666 pixel Agents, art and metadata both written into a BNB Chain contract. First 200 are free.";
+  window.open(
+    "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) +
+    "&url=" + encodeURIComponent(v),
+    "_blank", "noopener,noreferrer"
+  );
+}
+
+function useManualRef() {
+  const a = (prompt("Paste a BNB Chain address (0x…) to build a referral link for it:") || "").trim();
+  if (!a) return;
+  if (!setRefAddress(a)) flashNote("That is not a valid 0x address.", "err");
+}
+
+/* 每档 20% 分成对照表 */
+function renderRefTable() {
+  const box = el("refRows");
+  if (!box) return;
+  const f = (x) => x.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+  const rows = [];
+  for (let i = 0; i < 10; i++) {
+    const p = PRICE_START + i * PRICE_STEP;
+    const you = p * REF_RATE;
+    rows.push('<tr>'
+      + '<td>Tier ' + (i + 1) + '</td>'
+      + '<td class="mono dim">' + f(p) + ' BNB</td>'
+      + '<td class="mono you">' + f(you) + ' BNB</td>'
+      + '<td class="mono dim">' + f(p - you) + ' BNB</td>'
+      + '</tr>');
+  }
+  box.innerHTML = rows.join("");
+}
+
+/* referralEarned() 实时读 */
+async function refreshRefEarned() {
+  const v = el("refEarned"), s = el("refEarnedSub");
+  const c = PZ.read();
+  if (!v) return;
+  if (!c || !REF_ADDR) {
+    v.textContent = "—";
+    if (s) s.textContent = "connect a wallet to read";
+    return;
+  }
+  try {
+    const earned = await c.referralEarned(REF_ADDR);
+    const n = Number(ethers.formatEther(earned));
+    v.innerHTML = (n === 0 ? "0" : n.toFixed(6).replace(/0+$/, "").replace(/\.$/, "")) + ' <small>BNB</small>';
+    if (s) s.textContent = n === 0
+      ? "no paid mints through this link yet"
+      : "paid out with each mint · nothing to claim";
+  } catch (e) {
+    v.textContent = "—";
+    if (s) s.textContent = "could not read referralEarned()";
+  }
+}
+
+/* ?ref= 进来的人看到是谁邀请的自己 */
+function renderInviteBar() {
+  const bar = el("inviteBar"), addr = el("inviteAddr");
+  if (!bar) return;
+  if (REF) {
+    bar.classList.remove("hide");
+    if (addr) addr.textContent = PZ.short(REF);
+  } else {
+    bar.classList.add("hide");
+  }
+}
+
+/* ── 实时领取流水：拉合约自己的 Transfer(0x0) 事件 ── */
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+const ZERO_TOPIC = "0x" + "0".repeat(64);
+let FEED_BUSY = false;
+
+async function loadFeed(force) {
+  if (FEED_BUSY) return;
+  FEED_BUSY = true;
+  const list = el("feedList"), st = el("feedStatus"), dot = el("feedDot"), cnt = el("feedCount");
+  try {
+    const c = PZ.read();
+    if (!c) throw new Error("no contract");
+    const prov = c.runner;
+    const tip = await prov.getBlockNumber();
+    let logs = [];
+    /* 逐步收窄：有些公共 RPC 对 getLogs 的 span 卡得很死 */
+    for (const span of [8000, 2500, 600]) {
+      try {
+        logs = await prov.getLogs({
+          address: PZ.CFG.CONTRACT,
+          fromBlock: Math.max(0, tip - span),
+          toBlock: tip,
+          topics: [TRANSFER_TOPIC, ZERO_TOPIC],
+        });
+        if (logs && logs.length) break;
+      } catch (e) { logs = []; }
+    }
+    if (!logs || !logs.length) {
+      /* RPC 拒绝 getLogs 时降级：用 tokenId 倒推，没有时间戳 */
+      const out = [];
+      const n = Number(await c.totalSupply());
+      for (let i = 0; i < Math.min(14, n); i++) {
+        const tid = n - i;
+        if (tid < 1) break;
+        try {
+          const who = await c.ownerOf(tid);
+          out.push({ tokenId: tid, who: who, block: null, ms: null });
+        } catch (ee) {}
+      }
+      renderFeed(out, true);
+      return;
+    }
+
+    logs = logs.slice(-40).reverse();
+
+    /* 取涉及到的块的 timestamp（批量少一点，只取首尾+间隔） */
+    const tsMap = {};
+    const blocks = [...new Set(logs.map((l) => l.blockNumber))];
+    const probe = blocks.filter((_, i) => i % Math.max(1, Math.ceil(blocks.length / 10)) === 0).slice(0, 12);
+    if (blocks.length) probe.push(blocks[blocks.length - 1]);
+    await Promise.all(probe.map(async (bn) => {
+      try { const b = await prov.getBlock(bn); tsMap[bn] = b.timestamp * 1000; } catch (e) {}
+    }));
+    /* 线性插值补齐没取到的块 */
+    const known = Object.keys(tsMap).map(Number).sort((a, b) => a - b);
+    const nowBlk = tip;
+    const nowMs = Date.now();
+    const ivl = 1500; /* BSC ~1.5s/块 */
+
+    const rows = logs.map((l) => {
+      const bn = l.blockNumber;
+      let ms = tsMap[bn];
+      if (!ms) {
+        if (known.length) {
+          let near = known[0], best = Infinity;
+          for (const k of known) { const d = Math.abs(k - bn); if (d < best) { best = d; near = k; } }
+          ms = tsMap[near] + (bn - near) * ivl;
+        } else {
+          ms = nowMs - (nowBlk - bn) * ivl;
+        }
+      }
+      const tid = l.topics && l.topics[3] ? parseInt(l.topics[3], 16) : null;
+      const to = l.topics && l.topics[2] ? "0x" + l.topics[2].slice(-40) : "";
+      return { tokenId: tid, who: to, ms: ms, block: bn };
+    }).filter((r) => r.tokenId !== null);
+
+    renderFeed(rows, false);
+    if (cnt) cnt.textContent = rows.length + " shown";
+  } catch (e) {
+    if (st) st.textContent = "Could not read recent mints from this RPC — try Market or Gallery instead";
+    if (dot) dot.className = "dot off";
+  } finally {
+    FEED_BUSY = false;
+  }
+}
+
+function renderFeed(rows, degraded) {
+  const list = el("feedList"), st = el("feedStatus"), dot = el("feedDot"), cnt = el("feedCount");
+  if (!list) return;
+  if (!rows.length) {
+    list.innerHTML = '<div class="feed-empty">No mints found in the recent block window. '
+      + '<a href="#mintCard" style="color:var(--teal)">Be the first →</a></div>';
+    if (st) st.textContent = "No recent mints in range";
+    if (dot) dot.className = "dot off";
+    if (cnt) cnt.textContent = "";
+    return;
+  }
+  const now = Date.now();
+  list.innerHTML = rows.map((r) => {
+    const isFree = r.tokenId <= FREE_QUOTA;
+    const tIdx = tierIdxOf(r.tokenId);
+    const fresh = r.ms && (now - r.ms) < 120000 ? " fresh" : "";
+    /* 降级模式（拿不到块时间）时，右侧显示该 token 属于哪一档，而不是一个空的占位 */
+    let right;
+    if (degraded || !r.ms) {
+      right = '<span class="feed-time" style="color:var(--text-2)">' +
+        (isFree ? "Founder" : "Tier " + tIdx) + '</span>';
+    } else {
+      right = '<span class="feed-time">' + PZ.elapsed(now - r.ms) + '</span>';
+    }
+    return '<div class="feed-row' + fresh + '">'
+      + '<span class="feed-id">#' + r.tokenId + '</span>'
+      + '<span class="feed-addr">' + PZ.short(r.who) + '</span>'
+      + '<span class="feed-tag ' + (isFree ? "free" : "paid") + '">' + (isFree ? "FREE" : "PAID") + '</span>'
+      + right
+      + '</div>';
+  }).join("");
+  if (st) st.textContent = degraded
+    ? "Most recent holders read straight from ownerOf() · " + rows.length + " newest tokens"
+    : "Live from Transfer events · newest first";
+  if (dot) dot.className = "dot";
+  if (cnt) cnt.textContent = rows.length + " shown";
+}
+
+/* ── 预览：从 keccak256(PROVENANCE, tokenId) 本地算 ── */
+(function fillPreview() {
+  const strip = el("pvStrip");
+  if (!strip || !window.PixeloxArt || !window.ethers) return;
+  for (let id = 1; id <= 12; id++) {
+    const p = PixeloxArt.packOf(id);
+    const a = document.createElement("a");
+    a.className = "pv";
+    a.href = "/archive/gallery.html";
+    a.title = "#" + id + " · " + PixeloxArt.traitsOf(p).map((t) => t.v).join(" / ");
+    const img = document.createElement("img");
+    img.src = PixeloxArt.dataUri(p);
+    img.alt = "Pixelox Agent #" + id;
+    img.loading = "lazy";
+    a.appendChild(img);
+    const tag = document.createElement("span");
+    tag.textContent = "#" + id;
+    a.appendChild(tag);
+    strip.appendChild(a);
+  }
+})();
+
+(async function init() {
+  tickClock();
+  setInterval(tickClock, 1000);
+  renderRefTable();
+  renderInviteBar();
+  try { await PZ.boot(); } catch (e) {}
+  try {
+    WALLET = await PZ.restore();
+    PZ.paintWallet();
+    PZ.hookWallet();
+    if (WALLET && !REF_ADDR) setRefAddress(WALLET, true);
+    await refresh();
+    loadFeed(false);
+    setInterval(refresh, 12000);
+    setInterval(() => loadFeed(false), 45000);
+  } catch (e) {
+    PZ.toast("Init failed: " + ((e && e.message) || e), "err");
+  }
+})();
+</script>
+</body>
+</html>
