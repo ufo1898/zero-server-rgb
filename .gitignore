@@ -10,6 +10,9 @@ wallet.json
 
 # Harness output: screenshots and captured page state
 *.png
+!landing/favicon-64.png
+!landing/apple-touch-icon.png
+!landing/favicon-32.png
 live-*.json
 asset-list.json
 

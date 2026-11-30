@@ -95,6 +95,25 @@ npm run build        # → dist/
 
 `dist/` is three files: `index.html`, a ~209 KB JS bundle, and the 19.7 MB `.wasm`. Serve them as static files. That is the whole deployment.
 
+### Before every deploy
+
+```bash
+python deploy-check.py dist/index.html landing/*.html
+```
+
+This is not ceremony. A `Get-Content | Set-Content -Encoding UTF8` round-trip in PowerShell 5.1 decoded a UTF-8 file as GBK and re-encoded it — the result had mojibake in the visible text **and** lost `<` characters off closing tags, collapsing the DOM. The page still returned HTTP 200 and still parsed as HTML. Only counting `<div` against `</div>` catches that.
+
+The gate checks strict UTF-8, replacement characters, BOM, and tag balance per HTML file. It exits non-zero, so a `&&` chain stops.
+
+### After every deploy
+
+```bash
+node verify-audit.mjs
+```
+
+49 checks against the live site: HTTP status, CJK count (this site is deliberately all-English), JS errors, dead `href="#"` anchors, mobile overflow at 390 px, and the functional behaviours — mnemonic masking toggles, per-network hints swap, archive links resolve.
+
+
 ## Architecture
 
 ```
@@ -107,6 +126,31 @@ your browser tab
 ```
 
 One network dependency: an Esplora endpoint for UTXO lookups. It can be remote, local, or anything in between. It cannot be the Utexo default, because that host does not exist.
+
+## Repository layout
+
+```
+index.html            issuer UI (vite entry)
+src/main.js           all the app logic, ~340 lines
+vite.config.js        base: './' + optimizeDeps exclusions
+docker-compose.yml    minimal regtest stack: bitcoind + electrs, nothing else
+
+landing/              static pages that are not the issuer
+  index.html          overview, the three problems, reality-check table
+  report.html         the field report — raw evidence, measured numbers
+  about.html          who / contact / privacy / terms
+  rgb.css             shared design tokens
+  agent.json          capability card for agents
+  llms.txt            machine-readable summary
+  favicon.svg         the spectrum mark
+
+deploy-check.py       strict UTF-8 + tag-balance gate, run before deploying
+verify-audit.mjs      49 live checks, run after deploying
+e2e-regtest.mjs       spins a local chain, issues, asserts the result
+cors-probe.mjs        the indexer burst test that produced the latency table
+```
+
+`landing/` is here because the deployed site is a single static directory: `dist/` goes to `/rgb/`, and these files go to the site root one level up.
 
 ## Status
 
