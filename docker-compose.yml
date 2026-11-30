@@ -1,0 +1,65 @@
+# Minimal regtest stack for zero-server-rgb.
+#
+# Two containers, no accounts, no faucets, no third-party services.
+# This is the subset of the standard nigiri compose that the issuer actually
+# needs: bitcoind and electrs (which serves the Esplora REST API the SDK talks
+# to). Everything else in a full nigiri install — Liquid, LND, tapd, ark,
+# postgres — is irrelevant here.
+#
+#   docker compose up -d
+#   CLI="docker exec bitcoin bitcoin-cli -regtest -rpcuser=admin1 -rpcpassword=123"
+#   $CLI createwallet test
+#   $CLI generatetoaddress 101 "$($CLI -rpcwallet=test getnewaddress '' bech32m)"
+#
+# Then open the issuer with network=regtest, indexer=http://127.0.0.1:30000.
+
+services:
+  bitcoin:
+    image: ghcr.io/getumbrel/docker-bitcoind:v30.0
+    container_name: bitcoin
+    restart: on-failure
+    stop_grace_period: 30s
+    ports:
+      # 18446 on the host -> 18443 in the container, so a local bitcoind can
+      # keep 18443. electrs talks to bitcoin:18443 over the compose network.
+      - 18446:18443
+      - 18444:18444
+      - 28332:28332
+      - 28333:28333
+    volumes:
+      - ./volumes/bitcoin:/data/.bitcoin
+
+  electrs:
+    image: ghcr.io/vulpemventures/electrs:latest
+    container_name: electrs
+    entrypoint:
+      - /build/electrs
+    command:
+      - -vvvv
+      - --network
+      - regtest
+      - --daemon-dir
+      - /config
+      - --daemon-rpc-addr
+      - bitcoin:18443
+      - --cookie
+      - admin1:123
+      - --http-addr
+      - 0.0.0.0:30000
+      - --electrum-rpc-addr
+      - 0.0.0.0:50000
+      - --cors
+      - "*"
+      - --jsonrpc-import
+    depends_on:
+      - bitcoin
+    ports:
+      - 50000:50000
+      - 30000:30000
+    volumes:
+      - ./volumes/bitcoin/:/config
+    restart: unless-stopped
+
+networks:
+  default:
+    name: zero-server-rgb
