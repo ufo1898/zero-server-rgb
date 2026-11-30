@@ -1,0 +1,64 @@
+# Pixelox RGB
+
+> Issue RGB20 assets on Bitcoin from a browser tab. The full `rgb-lib` engine runs as
+> WebAssembly, wallet state lives in the browser's IndexedDB, and there is no backend of any
+> kind — no bitcoind, no Docker, no proxy, no Lightning node, no accounts.
+>
+> The interesting part is not that it works, it is what it took: three undocumented
+> preconditions that each cost an afternoon. They are documented here rather than in a forum post.
+
+## For agents — start here
+
+- [agent.json](https://pixelox.top/agent.json): capability card. What an agent can call, what
+  it cannot, and the exact preconditions for issuance, as machine-readable JSON.
+- [Field report](https://pixelox.top/report.html): the raw evidence — DNS failures of every
+  SDK default, unmodified error strings, indexer latency under burst, CORS behaviour.
+- [Source](https://github.com/ufo1898/zero-server-rgb): complete MIT-licensed source. The
+  deployed bundle is a direct build of it.
+
+## For humans
+
+- [Overview](https://pixelox.top/): what it is, the three problems, the reality check table.
+- [Issuer](https://pixelox.top/rgb/): the working tool. Pick a network, open a wallet, issue.
+- [About](https://pixelox.top/about.html): who runs this, licensing, privacy, terms.
+- [Archive](https://pixelox.top/archive/): the previous project on this domain, kept for the
+  record. Not maintained.
+
+## What RGB actually requires
+
+Three things, none of them obvious from the SDK's type definitions:
+
+1. **The SDK's defaults point at hosts that no longer resolve.** `@utexo/rgb-sdk-web` defaults
+   `indexer`, `vssUrl` and `proxyEndpoint` to Utexo services. Every one of those runtime
+   subdomains returns NXDOMAIN. The override is three lines; discovering it is not.
+
+2. **`Insufficient allocations` means no colorable UTXO exists.** That is the entire error
+   message. RGB commitments cannot sit on ordinary Bitcoin UTXOs — a UTXO has to be marked
+   colorable first, which broadcasts a transaction, which needs a confirmation. Issuance is
+   therefore two-phase: `createUtxos()` → mine a block → `issueAssetNia()`.
+
+3. **Public Esplora endpoints fail under burst concurrency.** Failures that look like CORS
+   errors are rate limits: the 429 response is returned without an
+   `Access-Control-Allow-Origin` header, so the browser reports it as a CORS failure.
+
+## Status
+
+Verified end to end on local regtest (bitcoind v30.0 + electrs). Four consecutive issuance
+runs produced four distinct contract IDs. **Not audited.** Consignment import/export is not
+implemented, so an asset is only visible in the browser profile that created it — everything
+on-chain is correct, the client-side state just is not portable yet.
+
+## Daily game (unrelated, still running)
+
+- [WordHunt](https://mini.pixelox.top/): a five-letter word puzzle that changes daily at
+  00:00 UTC. Deterministic answer, no account, no tracking.
+  - Agents: [puzzle.json](https://mini.pixelox.top/puzzle.json) returns today's answer plus
+    the next 30 days. Word list at [words.json](https://mini.pixelox.top/words.json).
+
+## Notes for crawlers
+
+This site is a static directory on one small VPS. There is no database, no session, no
+personalisation. The issuer's wallet state stays in the visitor's own browser; the server
+never sees a mnemonic because no request carrying one is ever made.
+
+Access logs are standard nginx and are not joined to anything.

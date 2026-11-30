@@ -134,11 +134,29 @@
     padding: 10px 12px; margin-bottom: 8px; font-family: var(--mono); font-size: 12px;
   }
   .asset .ticker { color: var(--accent); font-weight: 700; }
+  .hdr-nav {
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 12px;
+  }
+  .hdr-nav .back { margin-bottom: 0; }
+  .page-foot {
+    max-width: 1080px; margin: 34px auto 0; padding: 18px 20px 0;
+    border-top: 1px solid var(--line);
+    display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+    font-size: 13px; color: var(--muted);
+  }
+  .page-foot a { color: var(--muted); }
+  .page-foot a:hover { color: var(--accent); }
+  .page-foot .sp { margin-left: auto; }
 </style>
 </head>
 <body>
 <header>
-  <a class="back" href="/">← Overview</a>
+  <div class="hdr-nav">
+    <a class="back" href="/">← Overview</a>
+    <a class="back" href="/report.html">Field report</a>
+    <a class="back" href="https://github.com/ufo1898/zero-server-rgb" target="_blank" rel="noreferrer">Source · MIT ↗</a>
+  </div>
   <h1>Zero-Server <span>RGB</span> · Issue RGB20 assets in your browser</h1>
   <div class="sub">
     Browser-native WASM wallet · Esplora indexer <code id="esploraLabel">http://127.0.0.1:30000</code> ·
@@ -152,7 +170,7 @@
 
     <label>Network</label>
     <select id="network">
-      <option value="regtest" selected>regtest — local private chain, you mine the blocks, zero dependencies</option>
+      <option value="regtest" selected>regtest — self-hosted, zero dependencies</option>
       <option value="signet">signet — public testnet, needs faucet coins</option>
       <option value="testnet4">testnet4</option>
       <option value="testnet">testnet3</option>
@@ -228,6 +246,14 @@
   <div id="loadbar"><i></i></div>
   <div id="log"></div>
 </main>
+
+<footer class="page-foot">
+  <a href="/">Overview</a>
+  <a href="/report.html">Field report</a>
+  <a href="https://github.com/ufo1898/zero-server-rgb" target="_blank" rel="noreferrer">Source · MIT ↗</a>
+  <a href="/archive/">Archive · Agent Pass</a>
+  <span class="sp">Not audited — read the source before trusting it with a mnemonic.</span>
+</footer>
 
 <script type="module" src="/src/main.js"></script>
 </body>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Pixelox RGB</title>
+<meta name="description" content="Who runs this site, where the source is, what it collects (nothing), and the terms it ships under.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#06070a">
+<link rel="stylesheet" href="/assets/rgb.css?v=20261130c">
+<style>
+  .doc { max-width: 68ch; margin: 0 auto; padding: 0 20px 80px; }
+  .doc h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; letter-spacing: -.02em; }
+  .doc .lede { color: var(--muted); margin: 0 0 40px; font-size: 15px; }
+  .doc h2 {
+    font-size: 19px; margin: 44px 0 12px; letter-spacing: -.01em;
+    padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .doc h2:first-of-type { border-top: 0; padding-top: 0; }
+  .doc p, .doc li { color: var(--text-2); line-height: 1.72; font-size: 15px; }
+  .doc p { margin: 0 0 14px; }
+  .doc ul { margin: 0 0 16px; padding-left: 20px; }
+  .doc li { margin-bottom: 7px; }
+  .doc code {
+    font-family: var(--mono); font-size: 13px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 1px 5px; border-radius: 4px; color: var(--btc);
+    overflow-wrap: anywhere;
+  }
+  .doc a { color: var(--btc); }
+  .doc .box {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 16px 18px; margin: 0 0 18px;
+  }
+  .doc .box p:last-child { margin-bottom: 0; }
+  .doc .kicker {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--muted); margin-bottom: 6px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><span class="brand-mark"></span> Pixelox RGB</a>
+    <div class="nav-links">
+      <a href="/#how">How it works</a>
+      <a href="/#reality">Reality check</a>
+      <a href="/report.html">Field report</a>
+      <a href="https://github.com/ufo1898/zero-server-rgb" target="_blank" rel="noreferrer">Source ↗</a>
+      <a class="nav-cta" href="/rgb/">Launch issuer →</a>
+    </div>
+  </div>
+</nav>
+
+<main class="doc" style="padding-top:60px">
+
+  <h1>About this site</h1>
+  <p class="lede">One page covering the four things a project page usually splits across four: who, where, what it collects, and what it promises.</p>
+
+  <h2 id="about">What this is</h2>
+  <p>
+    <strong>Pixelox RGB</strong> is a working demonstration of RGB asset issuance that runs entirely in a browser tab.
+    RGB is a protocol for issuing assets on Bitcoin where the contract logic lives off-chain and only a cryptographic
+    commitment lands on the base layer — the same family of ideas as client-side validation and single-use seals.
+  </p>
+  <p>
+    The engine is <code>rgb-lib</code>, compiled to WebAssembly. There is no backend on this site: the page loads,
+    the wallet state goes into your browser's IndexedDB, and every request the app makes is a direct call from your
+    browser to a Bitcoin indexer. Nothing passes through a server I control.
+  </p>
+  <p>
+    It exists because the official toolchain assumes you already run infrastructure. This is the smallest thing that
+    actually works without any.
+  </p>
+
+  <h2 id="source">Source</h2>
+  <div class="box">
+    <p class="kicker">MIT licensed · public</p>
+    <p>
+      <a href="https://github.com/ufo1898/zero-server-rgb">github.com/ufo1898/zero-server-rgb</a>
+    </p>
+    <p>
+      The repository is the complete source for the issuer. It is the same code you are running when you open
+      <a href="/rgb/">/rgb/</a> — build it yourself with <code>npm install &amp;&amp; npm run build</code> and diff the
+      output if you want to be certain.
+    </p>
+    <p>
+      The 19.7 MB <code>.wasm</code> blob is <code>@utexo/rgb-lib-wasm@1.0.0-beta.7</code> from npm, unmodified.
+      It is not built from this repository, and you should not take my word for that — check the hash against the
+      published package.
+    </p>
+  </div>
+
+  <h2 id="who">Who runs it</h2>
+  <p>
+    An independent developer, no company behind it. This is a field report that runs, published so the next person
+    trying to do browser-native RGB does not lose the same three afternoons to the same three undocumented problems.
+  </p>
+  <p>
+    The domain also hosts unrelated side projects; the RGB work is what this page is about. An archived earlier
+    project lives at <a href="/archive/">/archive/</a> and is kept for the record, not maintained.
+  </p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    Corrections and bug reports are best filed as a GitHub issue on
+    <a href="https://github.com/ufo1898/zero-server-rgb/issues">the repository</a> — that way the answer is public and
+    the next reader benefits.
+  </p>
+  <p>
+    For anything that should not be public, open an issue asking for a channel and I will reply with one.
+    I do not publish an email address here because a static page cannot hide one from scrapers, and an obfuscated
+    one is worse than useless.
+  </p>
+
+  <h2 id="privacy">Privacy</h2>
+  <div class="box">
+    <p class="kicker">Short version</p>
+    <p>
+      <strong>This site sets no cookies, runs no analytics, and has no backend to log you.</strong>
+    </p>
+  </div>
+  <p>
+    Being precise about it, because "we collect nothing" is easy to say:
+  </p>
+  <ul>
+    <li><strong>No cookies, no localStorage tracking, no fingerprinting.</strong> The issuer writes your mnemonic and
+      wallet data to your own browser's <code>localStorage</code> and <code>IndexedDB</code>. That data never leaves
+      the machine — it is storage you control, on your disk.</li>
+    <li><strong>No third-party scripts.</strong> No Google Fonts, no CDN, no analytics tag. The page loads a stylesheet,
+      a JS bundle and a WASM blob, all from this domain.</li>
+    <li><strong>The server keeps an access log.</strong> Standard nginx: IP, timestamp, path, user agent. Like every
+      web server. It is not joined to anything and not sold.</li>
+    <li><strong>Your browser talks to a Bitcoin indexer directly.</strong> If you use signet, that is
+      <code>blockstream.info</code>, and they see your IP. On regtest it is a node on your own machine and nothing
+      leaves it. That is a consequence of having no proxy — the trade is deliberate.</li>
+  </ul>
+
+  <h2 id="terms">Terms</h2>
+  <p>
+    The software is provided under the MIT license, <strong>as is, without warranty of any kind</strong>. That is the
+    whole legal position; the rest of this section is a plain-language summary of what that means in practice.
+  </p>
+  <ul>
+    <li><strong>Not audited.</strong> Neither the wallet nor this deployment has had a third-party security review.
+      Read <a href="https://github.com/ufo1898/zero-server-rgb">the source</a> before you put a mnemonic into it.</li>
+    <li><strong>Do not use a mnemonic that holds savings.</strong> Generate a throwaway wallet for this tool. On
+      mainnet it spends real Bitcoin and issuance cannot be undone.</li>
+    <li><strong>Not investment advice.</strong> An RGB asset issued here is a technical artifact. Nothing on this site
+      is a solicitation, an offer of securities, or a promise of value.</li>
+    <li><strong>You are responsible for what you issue.</strong> The tool has no ability to see, block, or reverse an
+      issuance. That is the point of client-side validation, and it means no gatekeeper exists to undo a mistake.</li>
+    <li><strong>No availability guarantee.</strong> This is a static directory on one small VPS. It can go away.</li>
+  </ul>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand"><span class="brand-mark"></span> Pixelox RGB</div>
+      <p class="foot-note" style="margin-top:12px">
+        Browser-native RGB issuance. MIT, source public, not audited — treat it as a field report that runs.
+      </p>
+    </div>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/rgb/">Issuer</a>
+      <a href="/report.html">Field report</a>
+      <a href="/about.html">About</a>
+      <a href="https://github.com/ufo1898/zero-server-rgb" target="_blank" rel="noreferrer">Source ↗</a>
+      <a href="/archive/">Archive</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

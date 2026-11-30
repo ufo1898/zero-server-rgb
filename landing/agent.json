@@ -1,0 +1,155 @@
+{
+  "$schema": "https://pixelox.top/agent.schema.json",
+  "name": "Pixelox RGB",
+  "version": "1.0.0",
+  "updated": "2026-11-30",
+  "description": "Issue RGB20 assets on Bitcoin from a browser tab. rgb-lib compiled to WebAssembly, wallet state in IndexedDB, no backend. This card describes what is true about the tool, including the parts that are inconvenient.",
+  "homepage": "https://pixelox.top/",
+  "issuer": "https://pixelox.top/rgb/",
+  "fieldReport": "https://pixelox.top/report.html",
+  "source": "https://github.com/ufo1898/zero-server-rgb",
+  "license": "MIT",
+  "audited": false,
+
+  "interface": {
+    "type": "html",
+    "note": "Human-operated web UI. There is no programmatic issuance API — see apiAvailability below. An agent can drive the page, but there is no endpoint to POST an issuance request to.",
+    "requiresJavascript": true,
+    "requiresWebAssembly": true,
+    "wasmSizeBytes": 19666740
+  },
+
+  "networks": [
+    {
+      "id": "regtest",
+      "default": true,
+      "addressPrefix": "bcrt1p",
+      "indexerRequired": "local Esplora/electrs",
+      "indexerDefault": "http://127.0.0.1:30000",
+      "requiresFaucet": false,
+      "realValue": false,
+      "note": "Needs two local containers (bitcoind + electrs). The only configuration verified end to end."
+    },
+    {
+      "id": "signet",
+      "addressPrefix": "tb1p",
+      "indexerDefault": "https://blockstream.info/signet/api",
+      "requiresFaucet": true,
+      "realValue": false,
+      "note": "Works against a public indexer. Every public faucet was unreachable on 2026-11-30 (522, and a Turnstile with a postMessage origin mismatch)."
+    },
+    {
+      "id": "testnet4",
+      "addressPrefix": "tb1p",
+      "indexerDefault": "https://mempool.space/testnet4/api",
+      "requiresFaucet": true,
+      "realValue": false,
+      "note": "Slowest endpoint measured: 65 s for 24 parallel requests."
+    },
+    {
+      "id": "mainnet",
+      "addressPrefix": "bc1p",
+      "indexerDefault": "https://blockstream.info/api",
+      "requiresFaucet": false,
+      "realValue": true,
+      "note": "Real BTC. Two transactions are needed (UTXO preparation, then issuance). Irreversible."
+    }
+  ],
+
+  "issuance": {
+    "schema": "NIA",
+    "phases": 2,
+    "phase1": {
+      "call": "createUtxos({ upTo: true, num: 1, size: 2000, feeRate: 1 })",
+      "purpose": "Reserve a colorable allocation. Broadcasts a real transaction.",
+      "blocking": "Must be confirmed before phase 2. One mined block is sufficient."
+    },
+    "phase2": {
+      "call": "issueAssetNia({ ticker, name, precision, amounts })",
+      "returns": "contract ID",
+      "failsWithout": "phase1",
+      "failureMode": "Throws `Insufficient allocations` — that is the entire error message."
+    },
+    "parameters": {
+      "ticker": "string",
+      "name": "string",
+      "precision": "integer 0-18",
+      "amounts": "array of integers, base units"
+    }
+  },
+
+  "capabilities": [
+    { "id": "create_wallet", "supported": true, "note": "BIP39 mnemonic, generated client-side or supplied by the user. Masked in the UI by default." },
+    { "id": "create_colorable_utxo", "supported": true, "note": "createUtxos(). Broadcasts a transaction." },
+    { "id": "issue_rgb20", "supported": true, "note": "NIA schema only in this build." },
+    { "id": "list_assets", "supported": true, "note": "Returns schema-grouped { nia, ifa, cfa, uda, bfa }, not a flat array." },
+    { "id": "get_btc_balance", "supported": true, "note": "Returns { vanilla, colored }, each { settled, future, spendable }. `colored` is the RGB-bearing UTXO value, not the asset balance." },
+    { "id": "get_rgb_address", "supported": true, "note": "Prefix depends on network — bc1p / tb1p / bcrt1p. Same mnemonic, different prefix." },
+    { "id": "issue_rgb21_nft", "supported": false, "note": "issueAssetIfa exists in the SDK; no UI in this build." },
+    { "id": "consignment_export", "supported": false, "note": "The gap between 'can issue' and 'can send'. An asset is currently only visible in the profile that created it." },
+    { "id": "consignment_import", "supported": false },
+    { "id": "lightning_transfers", "supported": false, "note": "rgb-lightning-node is the correct path for actual RGB payments." },
+    { "id": "send_asset", "supported": false, "note": "Blocked by the missing consignment implementation." }
+  ],
+
+  "apiAvailability": {
+    "publicIssuanceApi": false,
+    "reason": "No backend exists to serve one. The tool is a static directory of three files.",
+    "planned": "An agent-callable issuance endpoint is the only monetisation path that makes sense for this, but it is not built."
+  },
+
+  "privacy": {
+    "cookies": false,
+    "analytics": false,
+    "thirdPartyScripts": false,
+    "serverSideMnemonicHandling": false,
+    "clientStorage": ["localStorage (mnemonic)", "IndexedDB (wallet state)"],
+    "clearingSiteData": "Destroys client-side state. On-chain commitments are unaffected — recovery requires the mnemonic and a fresh wallet.",
+    "networkEgress": "The browser calls the configured Esplora endpoint directly. No proxy, so the indexer sees the visitor's IP."
+  },
+
+  "knownProblems": [
+    {
+      "id": "insufficient-allocations",
+      "symptom": "`Insufficient allocations` with no further detail",
+      "cause": "No colorable UTXO. Vanilla UTXOs cannot carry an RGB commitment.",
+      "fix": "Run createUtxos(), wait one block, retry."
+    },
+    {
+      "id": "dead-sdk-defaults",
+      "symptom": "Wallet creation fails immediately; nothing mentions DNS",
+      "cause": "@utexo/rgb-sdk-web defaults indexer, vssUrl and proxyEndpoint to Utexo hosts, all NXDOMAIN",
+      "fix": "Pass indexer explicitly and vssUrl: null"
+    },
+    {
+      "id": "cors-that-is-not-cors",
+      "symptom": "CORS error on a public Esplora endpoint under load, but the same request succeeds sequentially",
+      "cause": "The 429 rate-limit response is sent without Access-Control-Allow-Origin",
+      "fix": "Reduce concurrency, or tolerate the failures and retry"
+    },
+    {
+      "id": "regtest-address-prefix",
+      "symptom": "`Invalid address` from generatetoaddress",
+      "cause": "Regtest addresses are bcrt1p, not tb1p",
+      "fix": "Use the address the regtest wallet actually returns"
+    },
+    {
+      "id": "electrs-never-syncs",
+      "symptom": "electrs logs `waiting for bitcoind sync to finish: 0/0 blocks` indefinitely",
+      "cause": "Fresh chain with no blocks",
+      "fix": "Mine at least one block"
+    }
+  ],
+
+  "pending": {
+    "ticker": "PXRGB",
+    "note": "A Pixelox-issued RGB20 asset is planned but not issued. Nothing on this site is a token offering, and no asset of ours is being sold."
+  },
+
+  "archived": {
+    "project": "Pixelox Agent Pass 666",
+    "manifest": "https://pixelox.top/archive/agent.json",
+    "archive": "https://pixelox.top/archive/",
+    "status": "Abandoned 2026-11-30. 200 of 200 free slots claimed; 0 of 466 paid slots sold; contract BNB balance 0. Kept for the record."
+  }
+}
