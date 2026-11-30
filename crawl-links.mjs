@@ -83,12 +83,40 @@ for (const [url, r] of rows) {
 
 console.log(`\n${rows.length} URLs · ${redirects} redirect(s) · ${fails} failure(s)`)
 
-// Verify the wasm and bundle actually serve with sane sizes
-for (const a of ['/rgb/assets/rgb_lib_wasm_bindings_bg-ceMb_zZB.wasm', '/rgb/assets/index-9qdc0_xM.js']) {
-  const r = await head(a)
+// Verify every asset under /rgb/assets/ with a sane minimum size. The list comes
+// from the crawl itself, so a rebuild that changes the content hash cannot leave
+// a stale filename behind in this check.
+const assetUrls = rows.map(([u]) => u).filter((u) => u.startsWith('/rgb/assets/'))
+if (assetUrls.length === 0) {
+  console.log('FAIL  no /rgb/assets/ URL discovered — the issuer page referenced nothing?')
+  fails++
+}
+for (const a of assetUrls) {
+  const r = seen.get(a)
   const len = (await (await fetch(BASE + a)).arrayBuffer()).byteLength
-  console.log(`${r.status === 200 && len > 1000 ? 'OK  ' : 'FAIL'} ${a}  ${r.status}  ${len} B`)
-  if (r.status !== 200 || len < 1000) fails++
+  const need = /\.wasm$/i.test(a) ? 1_000_000 : 10_000
+  const ok = !!r && r.status === 200 && len >= need
+  console.log(`${ok ? 'OK  ' : 'FAIL'} ${a}  ${r ? r.status : '—'}  ${len} B`)
+  if (!ok) fails++
+}
+
+// The 19.7 MB wasm is fetched by the bundle at runtime, so no <a>/<script> tag
+// points at it. Pull its hashed name out of the bundle and probe that.
+const bundle = assetUrls.find((u) => /\/index-[^/]+\.js$/.test(u))
+if (bundle) {
+  const js = await (await fetch(BASE + bundle)).text()
+  const wasm = (js.match(/rgb_lib_wasm_bindings_bg-[A-Za-z0-9_-]+\.wasm/) || [])[0]
+  if (!wasm) {
+    console.log('FAIL  no wasm filename found inside the bundle')
+    fails++
+  } else {
+    const path = '/rgb/assets/' + wasm
+    const r = await fetch(BASE + path)
+    const len = (await r.arrayBuffer()).byteLength
+    const ok = r.status === 200 && len > 1_000_000
+    console.log(`${ok ? 'OK  ' : 'FAIL'} ${path}  ${r.status}  ${len} B`)
+    if (!ok) fails++
+  }
 }
 
 process.exit(fails === 0 ? 0 : 1)

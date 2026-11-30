@@ -1,60 +1,88 @@
-﻿import { chromium } from 'playwright-core'
-const EXE = 'C:\\Users\\Administrator\\AppData\\Local\\ms-playwright\\chromium-1228\\chrome-win64\\chrome.exe'
-const OUT = 'C:\\Users\\Administrator\\Desktop\\321\\工具-零服务器RGB发币\\证据'
-const BASE = 'https://pixelox.top'
+// Verify the two polish items on the built issuer page:
+//   1. the subtitle follows #network instead of contradicting it
+//   2. the load-state spinner + localStorage opt-out exist and behave
+import { chromium } from 'playwright'
 
-const b = await chromium.launch({ executablePath: EXE, headless: true })
+const URL = process.env.SHOT_URL || 'http://127.0.0.1:8099/'
+const OUT = process.env.SHOT_DIR || '.'
 
-const shots = [
-  ['/', '1440x900', '首页-英文版-最终'],
-  ['/rgb/', '1440x900', '工具页-助记词遮罩'],
-  ['/about.html', '1440x900', '关于页-About'],
-  ['/archive/', '1440x900', '归档页-横幅'],
-]
+const browser = await chromium.launch({
+  executablePath: 'C:\\Users\\Administrator\\AppData\\Local\\ms-playwright\\chromium-1228\\chrome-win64\\chrome.exe',
+})
+const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2 })
+page.on('pageerror', (e) => console.log('PAGEERROR', e.message))
 
-for (const [path, vp, name] of shots) {
-  const [w, h] = vp.split('x').map(Number)
-  const p = await b.newPage({ viewport: { width: w, height: h } })
-  await p.goto(BASE + path, { waitUntil: 'networkidle', timeout: 60000 })
-  await p.waitForTimeout(path === '/rgb/' ? 3000 : 900)
-  await p.screenshot({ path: `${OUT}\\${name}.png` })
-  console.log(`${name}.png`)
-  await p.close()
+await page.goto(URL, { waitUntil: 'domcontentloaded' })
+await page.waitForTimeout(600)
+
+const read = async () => page.evaluate(() => ({
+  sub: document.getElementById('subLine').innerText.replace(/\s+/g, ' ').trim(),
+  idx: document.getElementById('subIdx').textContent,
+  note: document.getElementById('subNote').textContent,
+  esplora: document.getElementById('esploraLabel').textContent,
+  hint: document.getElementById('netHint').innerText.replace(/\s+/g, ' ').trim().slice(0, 90),
+}))
+
+const rows = []
+rows.push(['default (regtest)', await read()])
+for (const net of ['signet', 'testnet4', 'testnet', 'mainnet', 'regtest']) {
+  await page.selectOption('#network', net)
+  await page.waitForTimeout(120)
+  rows.push([net, await read()])
 }
 
-// 首页页脚（GitHub 源码链接）
-{
-  const p = await b.newPage({ viewport: { width: 1440, height: 900 } })
-  await p.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 60000 })
-  await p.evaluate(() => document.querySelector('.foot')?.scrollIntoView({ block: 'end' }))
-  await p.waitForTimeout(700)
-  await p.screenshot({ path: `${OUT}\\首页-页脚-源码链接.png` })
-  console.log('首页-页脚-源码链接.png')
-  await p.close()
+console.log('--- subtitle follows network ---')
+for (const [net, r] of rows) {
+  console.log(`${net.padEnd(18)} idx="${r.idx}" note="${r.note}" esplora=${r.esplora}`)
 }
 
-// 工具页：点开 Show，展示切换后的状态 + 网络提示
-{
-  const p = await b.newPage({ viewport: { width: 1440, height: 1000 } })
-  await p.goto(BASE + '/rgb/', { waitUntil: 'networkidle', timeout: 60000 })
-  await p.waitForTimeout(2500)
-  await p.selectOption('#network', 'mainnet')
-  await p.waitForTimeout(400)
-  await p.evaluate(() => document.querySelector('.panel')?.scrollIntoView({ block: 'start' }))
-  await p.waitForTimeout(400)
-  await p.screenshot({ path: `${OUT}\\工具页-主网警告.png` })
-  console.log('工具页-主网警告.png')
-  await p.close()
+// The exact contradiction the audit reported: regtest must not claim "no Docker".
+await page.selectOption('#network', 'regtest')
+await page.waitForTimeout(150)
+const reg = await read()
+const contradiction = /no bitcoind, no Docker, no server/.test(reg.sub)
+console.log('\nregtest subtitle:', reg.sub)
+console.log('regtest claims "no bitcoind, no Docker, no server":', contradiction, contradiction ? 'FAIL' : 'PASS')
+
+// Load-state element + opt-out checkbox
+const ui = await page.evaluate(() => {
+  const ls = document.getElementById('loadstat')
+  const cb = document.getElementById('noStore')
+  return {
+    loadstatExists: !!ls,
+    loadstatDisplay: getComputedStyle(ls).display,
+    hasSpin: !!ls.querySelector('.spin'),
+    loadstatTxt: (document.getElementById('loadstatTxt') || {}).textContent || '',
+    noStoreExists: !!cb,
+    noStoreChecked: cb ? cb.checked : null,
+    dangerNotice: !!document.querySelector('.nethint.danger'),
+    dangerText: (document.querySelector('.nethint.danger') || {}).innerText?.replace(/\s+/g, ' ').trim().slice(0, 80),
+  }
+})
+console.log('\n--- load state + storage notice ---')
+console.log(JSON.stringify(ui, null, 2))
+
+// Ticking the box must warn in the log
+if (ui.noStoreExists) {
+  await page.check('#noStore')
+  await page.waitForTimeout(200)
+  const logged = await page.evaluate(() => document.getElementById('log').innerText)
+  console.log('opt-out logged:', /persistence OFF/.test(logged) ? 'PASS' : 'FAIL')
+  console.log('flag persisted:', await page.evaluate(() => localStorage.getItem('zsrgb.noStore')))
 }
 
-// 移动端 390px
-for (const [path, name] of [['/', '首页-移动端-最终'], ['/rgb/', '工具页-移动端-最终']]) {
-  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
-  await p.goto(BASE + path, { waitUntil: 'networkidle', timeout: 60000 })
-  await p.waitForTimeout(path === '/rgb/' ? 3000 : 900)
-  await p.screenshot({ path: `${OUT}\\${name}.png` })
-  console.log(`${name}.png`)
-  await p.close()
-}
+// Force the spinner visible so the screenshot shows what a first click looks like
+await page.check(   '#noStore').catch(() => {})
+await page.evaluate(() => {
+  const ls = document.getElementById('loadstat')
+  ls.className = 'loadstat on'
+  document.getElementById('loadstatTxt').textContent =
+    'Fetching the 19.7 MB WebAssembly engine, then opening the wallet. First visit only — the browser caches it afterwards. Expect 25–35 s on the first click.'
+})
+await page.locator('#btnConnect').scrollIntoViewIfNeeded()
+await page.waitForTimeout(300)
+await page.locator('.panel').first().screenshot({ path: `${OUT}\\工具页-加载状态-英文.png` })
+await page.screenshot({ path: `${OUT}\\工具页-全页-最终.png`, fullPage: true })
+console.log('\nscreenshots written')
 
-await b.close()
+await browser.close()

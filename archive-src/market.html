@@ -42,11 +42,17 @@
 </head>
 <body>
 
+<div style="background:#12100a;border-bottom:1px solid #3d3418;color:#c9b478;font:13px/1.6 -apple-system,system-ui,sans-serif;padding:12px 20px;text-align:center">
+  <b>Archived project.</b> Pixelox Agent Pass 666 launched in November 2026. 200 of 200 free Founder slots were claimed;
+  none of the 466 paid slots sold. The domain now hosts
+  <a href="/" style="color:#f7931a">a different project</a>. This page is kept for the record.
+</div>
+
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="/archive/docs.html"><i class="brand-mark"></i><b>Pixelox</b><span>Agent Pass</span></a>
+    <a class="brand" href="/archive/"><i class="brand-mark"></i><b>Pixelox</b><span>Agent Pass</span></a>
     <div class="nav-links">
-      <a href="/archive/docs.html">Mint</a>
+      <a href="/archive/">Mint</a>
       <a href="/archive/gallery.html">Gallery</a>
       <a href="/archive/market.html" class="on">Market</a>
       <a href="/archive/docs.html">Docs</a>
@@ -100,7 +106,8 @@
       <div>Unclaimed mint revenue<b id="kUnclaimed">—</b></div>
     </div>
     <p class="mut" style="font-size:12.5px;margin-top:14px;max-width:62ch">
-      There is no referral programme in this contract. The 5% royalty is declared through
+      The only referral is the mint-time one: passing a referrer address to <code>mint()</code> pays that address 20%
+      of the price in the same transaction, and nothing accrues afterwards. The 5% royalty is declared through
       <span class="mono">royaltyInfo()</span> (ERC2981), so external marketplaces that honour the standard will pay it
       to the fee recipient. The 3% is only taken when a listing is filled here, inside the contract — plain
       wallet-to-wallet transfers cost nothing.
@@ -117,8 +124,9 @@
     <span>Pixelox Agent Pass · BNB Chain</span>
     <span class="f-addr" id="fAddr">Contract: —</span>
     <div class="f-links">
-      <a href="/archive/docs.html">Mint</a>
+      <a href="/archive/">Mint</a>
       <a href="/archive/gallery.html">Gallery</a>
+      <a href="/archive/market.html">Market</a>
       <a href="/archive/docs.html">Full rules</a>
     </div>
   </div>
@@ -344,7 +352,7 @@ async function setApproval() {
   }
 }
 
-/* ── Royalty & fees (V3 has no referral programme) ─────────────── */
+/* ── Royalty & fees (V3: referral is mint-time only) ─────────────── */
 async function loadFee() {
   const c = PZ.read();
   if (!c) return;

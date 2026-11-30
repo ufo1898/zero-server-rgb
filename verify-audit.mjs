@@ -107,6 +107,41 @@ for (const path of PAGES) {
   const logText = await p.evaluate(() => document.getElementById('log')?.innerText || '')
   say(/19\.7 MB/.test(logText), 'log states the 19.7 MB first-load cost')
 
+  // Round 2, item 3a: spinner + sentence next to the button
+  const loadstat = await p.evaluate(() => {
+    const el = document.getElementById('loadstat')
+    return el ? { spin: !!el.querySelector('.spin'), txt: !!document.getElementById('loadstatTxt') } : null
+  })
+  say(!!loadstat?.spin && !!loadstat?.txt, `load-state row wired (${JSON.stringify(loadstat)})`)
+
+  // Round 2, item 3b: plain-text storage notice + opt-out
+  const storeUi = await p.evaluate(() => {
+    const d = document.querySelector('.nethint.danger')
+    const cb = document.getElementById('noStore')
+    return {
+      danger: d ? d.innerText.replace(/\s+/g, ' ').trim() : '',
+      checks: cb ? cb.checked : null,
+    }
+  })
+  say(/localStorage/i.test(storeUi.danger) && /plain text/i.test(storeUi.danger),
+    `plain-text storage notice present (${storeUi.danger.slice(0, 60)}…)`)
+  say(storeUi.checks === false, `localStorage opt-out defaults to off (checked=${storeUi.checks})`)
+
+  // Round 2, item 1: the subtitle must not contradict the network
+  const subChecks = []
+  for (const [net, want, banned] of [
+    ['regtest', /you run the two containers/, /no Docker/],
+    ['signet', /no bitcoind, no Docker, no server/, /you run the two containers/],
+  ]) {
+    await p.selectOption('#network', net)
+    await p.waitForTimeout(200)
+    const sub = await p.evaluate(() => document.getElementById('subLine').innerText.replace(/\s+/g, ' ').trim())
+    subChecks.push({ net, sub, ok: want.test(sub) && !banned.test(sub) })
+  }
+  for (const c of subChecks) {
+    say(c.ok, `${c.net} subtitle: "${c.sub}"`)
+  }
+
   await ctx.close()
 }
 
@@ -129,9 +164,41 @@ for (const path of PAGES) {
   say(/Archived project/i.test(body), 'archive banner present')
   const hasConflict = /no referral programme\./.test(body) && /20%/.test(body)
   say(!hasConflict, 'no "20%" vs "no referral programme" contradiction')
-  say(!/Mint<\/a>/.test(await p.content()), 'footer "Mint" self-link renamed')
+  const docsHtml = await p.content()
+  say(!/href="\/archive\/docs\.html">Mint</.test(docsHtml), 'no "Mint" link points at the rules document')
 
   await ctx.close()
+}
+
+// ── Round 2, item 4: every archive page carries the banner and sends "Mint" home ──
+for (const name of ['docs', 'gallery', 'market', 'founders', 'fund']) {
+  const html = await (await fetch(`${BASE}/archive/${name}.html`)).text()
+  say(/Archived project\./.test(html), `/archive/${name}.html has the archived banner`)
+  const badMint = [...html.matchAll(/href="([^"]*)">\s*Mint\s*</gi)].map((m) => m[1]).filter((h) => h !== '/archive/')
+  say(badMint.length === 0,
+    `/archive/${name}.html Mint links → ${badMint.length ? badMint.join(', ') : 'all /archive/'}`)
+}
+
+// ── Round 2, item 2: exactly one Open Graph set on the homepage ──
+{
+  const html = await (await fetch(BASE + '/')).text()
+  const count = (re) => (html.match(re) || []).length
+  say(count(/property="og:title"/g) === 1, `og:title tags = ${count(/property="og:title"/g)}`)
+  say(count(/property="og:description"/g) === 1, `og:description tags = ${count(/property="og:description"/g)}`)
+  say(count(/property="og:type"/g) === 1, `og:type tags = ${count(/property="og:type"/g)}`)
+  say(count(/property="og:url"/g) === 1, `og:url tags = ${count(/property="og:url"/g)}`)
+}
+
+// ── Round 2, item 5: the .html spellings of the about anchors ──
+for (const [from, to] of [
+  ['/privacy.html', '/about.html#privacy'],
+  ['/terms.html', '/about.html#terms'],
+  ['/contact.html', '/about.html#contact'],
+]) {
+  const r = await fetch(BASE + from, { redirect: 'manual' })
+  const loc = r.headers.get('location') || ''
+  // nginx emits the absolute form; accept either spelling of the same target.
+  say(r.status === 301 && (loc === to || loc === BASE + to), `${from} → ${r.status} ${loc}`)
 }
 
 await b.close()

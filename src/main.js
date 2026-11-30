@@ -25,8 +25,13 @@ const els = {
   btnRevealMn: $('btnRevealMn'),
   badge: $('walletBadge'),
   esploraLabel: $('esploraLabel'),
+  subIdx: $('subIdx'),
+  subNote: $('subNote'),
   netHint: $('netHint'),
   loadbar: $('loadbar'),
+  loadstat: $('loadstat'),
+  loadstatTxt: $('loadstatTxt'),
+  noStore: $('noStore'),
   seedBox: $('seedBox'),
   addr: $('addr'),
   btc: $('btc'),
@@ -132,6 +137,24 @@ function updateNetHint() {
   const h = NET_HINTS[els.network.value] || { cls: '', html: '' }
   els.netHint.className = 'nethint' + (h.cls ? ' ' + h.cls : '')
   els.netHint.innerHTML = h.html
+  updateSubLine()
+}
+
+// The one-line subtitle under the <h1> has to agree with the hint box below it,
+// otherwise regtest reads as "no Docker, no server" while the panel says "two
+// containers". Same source of truth: the selected network.
+const SUB_LINE = {
+  regtest: { idx: 'Local regtest Esplora', note: 'you run the two containers' },
+  signet: { idx: 'Esplora indexer', note: 'no bitcoind, no Docker, no server' },
+  testnet4: { idx: 'Esplora indexer', note: 'no bitcoind, no Docker, no server' },
+  testnet: { idx: 'Esplora indexer', note: 'no bitcoind, no Docker, no server' },
+  mainnet: { idx: 'Esplora indexer', note: 'no bitcoind, no Docker, no server — real BTC' },
+}
+
+function updateSubLine() {
+  const s = SUB_LINE[els.network.value] || SUB_LINE.signet
+  els.subIdx.textContent = s.idx
+  els.subNote.textContent = s.note
 }
 
 // The WASM blob is 19.7 MB. fetch cannot report progress on something the SDK
@@ -148,14 +171,27 @@ function loadbarDone() {
   setTimeout(() => { els.loadbar.className = '' }, 1600)
 }
 
+// A spinner plus a sentence next to the button. The bar further down the page is
+// easy to miss while the tab is blank and the engine is downloading.
+function loadstat(text) {
+  els.loadstat.className = 'loadstat' + (text && text.cls ? ' ' + text.cls : '')
+  els.loadstatTxt.textContent = text && text.msg ? text.msg : ''
+}
+const loadstatRun = (msg) => loadstat({ msg })
+const loadstatOk = (msg) => loadstat({ msg, cls: 'ok' })
+const loadstatErr = (msg) => loadstat({ msg, cls: 'err' })
+
 // --------------------------------------------------------------------------
 // Create / open wallet
 // --------------------------------------------------------------------------
 
 async function doConnect() {
   if (busy) return
+  const t0 = performance.now()
   setBusy(true, 'Loading the WASM engine (19.7 MB on first visit, cached after that) and opening the wallet…')
   loadbarStart()
+  loadstatRun('Fetching the 19.7 MB WebAssembly engine, then opening the wallet. '
+    + 'First visit only — the browser caches it afterwards. Expect 25–35 s on the first click.')
 
   try {
     const network = els.network.value
@@ -175,9 +211,12 @@ async function doConnect() {
     if (generated) {
       // The field itself is type="password", so the words stay masked until the
       // operator explicitly clicks Show. No second copy is rendered anywhere.
+      const storeNote = els.noStore.checked
+        ? 'It is <b>not</b> being written to localStorage, so after a reload you have to paste it back in yourself.'
+        : "It is also kept in this browser's localStorage as plain text, so a reload returns to the same wallet."
       els.seedBox.innerHTML =
         `<div class="seed">⚠️ New mnemonic generated. It is masked in the field above — click <b>Show</b> to read it and write it down if you want to keep this wallet.
-           <div class="seedrow" style="color:#c9a45c;opacity:.85">It is also kept in this browser's localStorage, so a reload returns to the same wallet. Clearing site data or switching browsers loses it — funds already on-chain are unaffected, but without the twelve words the wallet cannot be restored anywhere else.</div>
+           <div class="seedrow" style="color:#c9a45c;opacity:.85">${storeNote} Clearing site data or switching browsers loses it — funds already on-chain are unaffected, but without the twelve words the wallet cannot be restored anywhere else.</div>
          </div>`
     }
 
@@ -195,11 +234,19 @@ async function doConnect() {
     log('Wallet open — WASM engine ready, state persisted to IndexedDB', 'ok')
     badge('connected · ' + network, true)
     loadbarDone()
+    const secs = ((performance.now() - t0) / 1000).toFixed(1)
+    loadstatOk(`Engine ready in ${secs} s. Wallet open on ${network}.`)
 
     // Persist the mnemonic so a reload returns to the same wallet.
-    // Fine for a test tool; not something to do in production.
+    // Fine for a test tool; not something to do in production. The operator can
+    // turn it off with the checkbox above, in which case nothing is written and
+    // any value left over from an earlier visit is removed.
     try {
-      localStorage.setItem('zsrgb.mnemonic', mnemonic)
+      if (els.noStore.checked) {
+        localStorage.removeItem('zsrgb.mnemonic')
+      } else {
+        localStorage.setItem('zsrgb.mnemonic', mnemonic)
+      }
     } catch {}
 
     const addr = await wallet.getAddress()
@@ -220,6 +267,7 @@ async function doConnect() {
     log(`Failed: ${e && e.message ? e.message : e}`, 'err')
     if (e && e.stack) log(e.stack.split('\n').slice(0, 6).join('\n'), 'err')
     badge('connection failed', false)
+    loadstatErr(`Engine or wallet failed after ${((performance.now() - t0) / 1000).toFixed(1)} s — the reason is in the log below.`)
     wallet = null
   } finally {
     setBusy(false)
@@ -389,6 +437,23 @@ els.indexer.addEventListener('change', () => {
   els.esploraLabel.textContent = els.indexer.value
 })
 
+// localStorage opt-out. Persisted as its own flag so the choice survives a
+// reload; the mnemonic itself is deleted the moment the box is ticked.
+try {
+  els.noStore.checked = localStorage.getItem('zsrgb.noStore') === '1'
+} catch {}
+els.noStore.addEventListener('change', () => {
+  try {
+    localStorage.setItem('zsrgb.noStore', els.noStore.checked ? '1' : '0')
+    if (els.noStore.checked) {
+      localStorage.removeItem('zsrgb.mnemonic')
+      log('localStorage persistence OFF. No mnemonic is stored from now on, and the copy left by an earlier visit has been deleted.', 'warn')
+    } else {
+      log('localStorage persistence ON. The mnemonic is written on the next wallet open.', 'info')
+    }
+  } catch {}
+})
+
 badge('disconnected', false)
 updateNetHint()
 log('Zero-Server RGB is ready. Pick a network, then hit "Create / open wallet".')
@@ -401,6 +466,8 @@ const qsMnemonic = new URLSearchParams(location.search).get('mnemonic')
 if (qsMnemonic) {
   els.mnemonic.value = qsMnemonic
   log('Mnemonic came from the URL parameter (automation only)', 'info')
+} else if (els.noStore.checked) {
+  log('localStorage persistence is off, so no mnemonic was restored. Paste one or leave the field blank to generate a fresh wallet.', 'info')
 } else {
   const saved = localStorage.getItem('zsrgb.mnemonic')
   if (saved) {

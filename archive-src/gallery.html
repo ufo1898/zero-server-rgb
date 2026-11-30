@@ -51,11 +51,17 @@
 </head>
 <body>
 
+<div style="background:#12100a;border-bottom:1px solid #3d3418;color:#c9b478;font:13px/1.6 -apple-system,system-ui,sans-serif;padding:12px 20px;text-align:center">
+  <b>Archived project.</b> Pixelox Agent Pass 666 launched in November 2026. 200 of 200 free Founder slots were claimed;
+  none of the 466 paid slots sold. The domain now hosts
+  <a href="/" style="color:#f7931a">a different project</a>. This page is kept for the record.
+</div>
+
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="/archive/docs.html"><i class="brand-mark"></i><b>Pixelox</b><span>Agent Pass</span></a>
+    <a class="brand" href="/archive/"><i class="brand-mark"></i><b>Pixelox</b><span>Agent Pass</span></a>
     <div class="nav-links">
-      <a href="/archive/docs.html">Mint</a>
+      <a href="/archive/">Mint</a>
       <a href="/archive/gallery.html" class="on">Gallery</a>
       <a href="/archive/market.html">Market</a>
       <a href="/archive/docs.html">Docs</a>
@@ -96,7 +102,8 @@
     <span>Pixelox Agent Pass · BNB Chain</span>
     <span class="f-addr" id="fAddr">Contract: —</span>
     <div class="f-links">
-      <a href="/archive/docs.html">Mint</a>
+      <a href="/archive/">Mint</a>
+      <a href="/archive/gallery.html">Gallery</a>
       <a href="/archive/market.html">Market</a>
       <a href="/archive/docs.html">Full rules</a>
     </div>
@@ -254,7 +261,7 @@ function renderPreview() {
     '<b>There is no Reveal here.</b> Each avatar is the five fields of <code>keccak256(PROVENANCE, tokenId)</code>, ' +
     'and PROVENANCE is a constant hard-coded in the constructor <code>' + PixeloxArt.PROVENANCE.slice(0, 20) + '…</code>. ' +
     'So what #1–#48 look like can be worked out right now — the ones below are not mockups, they are exactly how they will look once minted. ' +
-    ' <a href="/archive/docs.html" style="color:var(--teal)">Free minting during the Genesis Free tier (gas only, requires a .ai Agent ID) →</a>';
+    ' <a href="/archive/" style="color:var(--teal)">Free minting during the Genesis Free tier (gas only, requires a .ai Agent ID) →</a>';
   note.classList.add("on");
   grid.innerHTML = "";
   for (let id = 1; id <= 48; id++) grid.appendChild(card(PixeloxArt.packOf(id), null, true));

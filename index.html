@@ -126,6 +126,27 @@
     0%   { transform: translateX(-100%); }
     100% { transform: translateX(250%); }
   }
+  .loadstat {
+    display: none; align-items: center; gap: 9px; margin-top: 12px;
+    padding: 10px 12px; border-radius: 8px; font-size: 11.5px; line-height: 1.65;
+    border: 1px solid #2c4460; background: rgba(45,212,191,.05); color: #9db7cf;
+  }
+  .loadstat.on { display: flex; }
+  .loadstat .spin {
+    flex: none; width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid rgba(157,183,207,.25); border-top-color: var(--accent-2);
+    animation: spin .8s linear infinite;
+  }
+  .loadstat.ok { border-color: #1d4737; background: rgba(52,211,153,.06); color: #86d3ab; }
+  .loadstat.ok .spin { animation: none; border-color: var(--ok); background: var(--ok); }
+  .loadstat.err { border-color: #5c1a1a; background: rgba(248,113,113,.055); color: #e09090; }
+  .loadstat.err .spin { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  label.chk {
+    display: flex; align-items: center; gap: 8px; margin: 10px 0 0;
+    font-size: 11.5px; color: var(--dim); text-transform: none; letter-spacing: 0; cursor: pointer;
+  }
+  label.chk input { width: auto; flex: none; margin: 0; accent-color: var(--accent); }
   a { color: var(--accent-2); }
   .hint { font-size: 11.5px; color: var(--dim); margin-top: 6px; }
   #assets { margin-top: 10px; }
@@ -158,15 +179,23 @@
     <a class="back" href="https://github.com/ufo1898/zero-server-rgb" target="_blank" rel="noreferrer">Source · MIT ↗</a>
   </div>
   <h1>Zero-Server <span>RGB</span> · Issue RGB20 assets in your browser</h1>
-  <div class="sub">
-    Browser-native WASM wallet · Esplora indexer <code id="esploraLabel">http://127.0.0.1:30000</code> ·
-    no bitcoind, no Docker, no server
+  <div class="sub" id="subLine">
+    <span>Browser-native WASM wallet</span> ·
+    <span id="subIdx">Local regtest Esplora</span> <code id="esploraLabel">http://127.0.0.1:30000</code> ·
+    <span id="subNote">you run the two containers</span>
   </div>
 </header>
 
 <main>
   <section class="panel">
     <h2>1 · Wallet <span id="walletBadge" class="badge">disconnected</span></h2>
+
+    <div class="nethint danger" style="margin-top:0">
+      <b>Test networks only.</b> The mnemonic is kept as plain text in this tab's
+      <code>localStorage</code> and the wallet state in IndexedDB. Nothing leaves the browser, but
+      neither store is encrypted — use a throwaway wallet here, never the twelve words that guard
+      real bitcoin.
+    </div>
 
     <label>Network</label>
     <select id="network">
@@ -205,8 +234,15 @@
       tab — no mnemonic is ever sent anywhere.
     </div>
 
+    <label class="chk" for="noStore">
+      <input type="checkbox" id="noStore" />
+      <span>Do not persist the mnemonic in localStorage — this tab asks for it again after a reload (Default: persist, which is what makes a reload return to the same wallet.)</span>
+    </label>
+
     <button id="btnConnect">Create / open wallet</button>
     <button id="btnRefresh" class="ghost" disabled>Refresh balance</button>
+
+    <div id="loadstat" class="loadstat"><span class="spin"></span><span id="loadstatTxt"></span></div>
 
     <div id="seedBox"></div>
 

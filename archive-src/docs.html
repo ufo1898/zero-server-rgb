@@ -33,9 +33,9 @@
 
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="/archive/docs.html"><i class="brand-mark"></i><b>Pixelox</b><span>AGENT PASS 666</span></a>
+    <a class="brand" href="/archive/"><i class="brand-mark"></i><b>Pixelox</b><span>AGENT PASS 666</span></a>
     <div class="nav-links">
-      <a href="/archive/">Archive home</a>
+      <a href="/archive/">Mint</a>
       <a href="/archive/gallery.html">Gallery</a>
       <a href="/archive/market.html">Market</a>
       <a href="/archive/docs.html" class="on">Docs</a>
@@ -246,12 +246,14 @@
       </table>
 
       <h2 id="s8">Where the money goes</h2>
-      <p>Mint revenue accrues to the contract and is withdrawn by the owner, in one transaction, to any address. There is no per-transaction splitting and no referral accounting:</p>
+      <p>Mint revenue lands in the contract at mint time. A referral is the only thing that splits a mint payment, and it is paid inside that same transaction rather than accruing anywhere:</p>
       <ul>
-        <li><b>100%</b> of mint revenue to the treasury (<code>feeRecipient</code>)</li>
+        <li><b>80%</b> of a referred mint to the treasury (<code>feeRecipient</code>), <b>20%</b> to the referrer, in the same transaction</li>
+        <li><b>100%</b> of an unreferred mint to the treasury</li>
         <li><b>3%</b> of secondary-market fills to the treasury, <b>97%</b> to the seller immediately</li>
         <li><b>5%</b> declared as an ERC2981 royalty for external marketplaces</li>
       </ul>
+      <p>Treasury revenue is withdrawn by the owner in one transaction to any address. There is no splitter contract, no accrual ledger and no referral accounting beyond that single mint-time payout.</p>
       <p>None of it flows into a "holder dividend pool" — the reason is in the next section.</p>
 
       <h2 id="s9">Risk &amp; non-promises</h2>
@@ -328,9 +330,10 @@
     <span>Pixelox Agent Pass 666 · BNB Chain</span>
     <span class="f-addr" id="fAddr">Contract: <a href="https://bscscan.com/token/0xff5c3878d5577c4178654196e1db4c511d2dfd27" target="_blank" rel="noopener">0xff5c3878d5577c4178654196e1db4c511d2dfd27</a></span>
     <div class="f-links">
-      <a href="/archive/">Archive home</a>
+      <a href="/archive/">Mint</a>
       <a href="/archive/gallery.html">Gallery</a>
       <a href="/archive/market.html">Market</a>
+      <a href="/archive/docs.html">Full rules</a>
     </div>
   </div>
   <div class="wrap" style="margin-top:14px">

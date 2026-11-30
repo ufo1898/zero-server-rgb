@@ -1,8 +1,10 @@
 node_modules/
 dist/
 dist.tar
+dist.tgz
 *.log
 .DS_Store
+_shots/
 
 # Test wallets hold throwaway mnemonics. Generate your own with make-wallet.mjs.
 wallet.json
